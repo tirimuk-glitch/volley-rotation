@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Наша расстановка 4–2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#101827;color:#f4f7fb;font:16px Arial,sans-serif}
+main{max-width:760px;margin:auto}
+h1{font-size:23px;margin:4px 0 6px}
+p{color:#b9c5d6;margin:0 0 16px;font-size:14px}
+.panel{background:#1b2739;border:1px solid #34445c;border-radius:14px;padding:12px}
+#court{display:block;width:100%;height:auto;background:#d8b27b;border-radius:8px}
+.courtline{fill:none;stroke:#fff4dc;stroke-width:3}
+.zone{fill:#674c2d;font-size:24px;font-weight:bold;text-anchor:middle;dominant-baseline:middle;opacity:.65}
+.net{stroke:#24354a;stroke-width:7}
+.player{transition:transform .75s ease-in-out}
+.player circle{stroke:#fff;stroke-width:3}
+.player text{font-size:18px;font-weight:bold;fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.player .nm{font-size:11px;fill:#182334;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+button{border:1px solid #526680;border-radius:9px;padding:12px 7px;background:#25364d;color:#fff;font-size:14px;font-weight:bold}
+button.active{background:#167c76;border-color:#62d7c6}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.actions button{background:#33445d}
+.actions button.play{background:#167c76}
+#caption{text-align:center;margin:12px 0 2px;color:#d9e5f5;font-weight:bold}
+.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;font-size:12px;color:#b9c5d6;margin-top:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:420px){body{padding:10px}.panel{padding:8px}h1{font-size:20px}.controls button{font-size:12px;padding:11px 3px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Наша расстановка 4–2</h1>
+<p>Нажимай ротации или «▶ Авто», чтобы увидеть, как шесть игроков переходят по позициям.</p>
+<div class="panel">
+<svg id="court" viewBox="0 0 600 650" aria-label="Волейбольная площадка">
+ <rect x="45" y="35" width="510" height="580" fill="#c99b60"/>
+ <rect x="45" y="35" width="510" height="580" class="courtline"/>
+ <line x1="45" y1="325" x2="555" y2="325" class="net"/>
+ <line x1="45" y1="455" x2="555" y2="455" class="courtline" stroke-dasharray="8 5"/>
+ <line x1="215" y1="35" x2="215" y2="615" class="courtline" opacity=".35"/>
+ <line x1="385" y1="35" x2="385" y2="615" class="courtline" opacity=".35"/>
+ <g class="zone">
+  <text x="130" y="395">4</text><text x="300" y="395">3</text><text x="470" y="395">2</text>
+  <text x="130" y="535">5</text><text x="300" y="535">6</text><text x="470" y="535">1</text>
+ </g>
+ <text x="300" y="22" text-anchor="middle" fill="#fff" font-size="13">СЕТКА / СТОРОНА СОПЕРНИКА</text>
+ <g id="pieces"></g>
+</svg>
+<div id="caption">Ротация 1 · подаёт Тимур</div>
+<div class="controls" id="rotations">
+ <button data-r="0" class="active">Ротация 1</button>
+ <button data-r="1">Ротация 2</button>
+ <button data-r="2">Ротация 3</button>
+ <button data-r="3">Ротация 4</button>
+ <button data-r="4">Ротация 5</button>
+ <button data-r="5">Ротация 6</button>
+</div>
+<div class="actions">
+ <button id="prev">← Назад</button>
+ <button id="play" class="play">▶ Авто</button>
+ <button id="next">Вперёд →</button>
+</div>
+<div class="legend">
+ <span><i class="dot" style="background:#278ee8"></i>Тимур / Вова</span>
+ <span><i class="dot" style="background:#ed9138"></i>Макс / Илья</span>
+ <span><i class="dot" style="background:#2eaa79"></i>Артём / Кирилл</span>
+</div>
+</div>
+</main>
+<script>
+const rotations=[
+ {serve:'Тимур',z:{4:'Вова',3:'Артём',2:'Макс',5:'Илья',6:'Кирилл',1:'Тимур'}},
+ {serve:'Макс',z:{4:'Илья',3:'Вова',2:'Артём',5:'Кирилл',6:'Тимур',1:'Макс'}},
+ {serve:'Артём',z:{4:'Кирилл',3:'Илья',2:'Вова',5:'Тимур',6:'Макс',1:'Артём'}},
+ {serve:'Вова',z:{4:'Тимур',3:'Кирилл',2:'Илья',5:'Макс',6:'Артём',1:'Вова'}},
+ {serve:'Илья',z:{4:'Макс',3:'Тимур',2:'Кирилл',5:'Артём',6:'Вова',1:'Илья'}},
+ {serve:'Кирилл',z:{4:'Артём',3:'Макс',2:'Тимур',5:'Илья',6:'Вова',1:'Кирилл'}}
+];
+const xy={4:[130,395],3:[300,395],2:[470,395],5:[130,535],6:[300,535],1:[470,535]};
+const color={Тимур:'#278ee8',Вова:'#278ee8',Макс:'#ed9138',Илья:'#ed9138',Артём:'#2eaa79',Кирилл:'#2eaa79'};
+const initial={Тимур:'Т',Вова:'В',Макс:'М',Илья:'И',Артём:'А',Кирилл:'К'};
+const pieces=document.getElementById('pieces');
+let current=0,timer=null;
+const nodes={};
+for(const name of Object.keys(color)){
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.setAttribute('class','player');
+ const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ circle.setAttribute('r','25');circle.setAttribute('fill',color[name]);
+ const letter=document.createElementNS('http://www.w3.org/2000/svg','text');
+ letter.setAttribute('y','1');letter.textContent=initial[name];
+ const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+ label.setAttribute('class','nm');label.setAttribute('y','39');label.textContent=name;
+ g.append(circle,letter,label);pieces.appendChild(g);nodes[name]=g;
+}
+function show(index){
+ current=(index+6)%6;
+ const r=rotations[current];
+ for(const [zone,name] of Object.entries(r.z)){
+  const [x,y]=xy[zone];
+  nodes[name].setAttribute('transform',`translate(${x} ${y})`);
+ }
+ document.getElementById('caption').textContent=`Ротация ${current+1} · подаёт ${r.serve}`;
+ document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('active',Number(b.dataset.r)===current));
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById('play').textContent='▶ Авто';}
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{stop();show(Number(b.dataset.r));}));
+document.getElementById('prev').addEventListener('click',()=>{stop();show(current-1);});
+document.getElementById('next').addEventListener('click',()=>{stop();show(current+1);});
+document.getElementById('play').addEventListener('click',()=>{
+ if(timer){stop();return;}
+ document.getElementById('play').textContent='Ⅱ Пауза';
+ timer=setInterval(()=>show(current+1),1500);
+});
+show(0);
+</script>
+</body>
+</html>

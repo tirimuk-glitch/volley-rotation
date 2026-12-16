@@ -7,7 +7,9 @@ h1{text-align:center;font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin
 .panel{background:linear-gradient(145deg,rgba(23,40,61,.97),rgba(13,25,41,.98));border:1px solid #314963;border-radius:22px;padding:17px;margin:14px 0;box-shadow:0 18px 48px #0005,inset 0 1px #ffffff0a}
 .court-wrap{max-width:590px;margin:auto;padding:8px;border-radius:18px;background:linear-gradient(145deg,#172b43,#0d1929);border:1px solid #344d69}svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .court{fill:#b87843;stroke:#f6e8d5;stroke-width:4}.line{stroke:#fff;stroke-width:3;fill:none;opacity:.9}.net{stroke:#fff;stroke-width:7;stroke-dasharray:8 5}.zone{fill:#ffffff0b;stroke:#ffffffbd;stroke-width:2;stroke-dasharray:6 4}.ztext{fill:#fff;font-size:23px;font-weight:850;text-anchor:middle;paint-order:stroke;stroke:#80552f;stroke-width:4px}.mark{fill:#fff;font-size:13px;font-weight:800;letter-spacing:1px}
-.player{transition:transform .75s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 5px #0006)}.player circle{stroke:#fff;stroke-width:3}.player.front circle{stroke:var(--gold);stroke-width:7;filter:drop-shadow(0 0 8px #ffd166aa)}.player text{fill:white;text-anchor:middle;dominant-baseline:central;font-weight:950;font-size:23px;pointer-events:none}.path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 6;opacity:.9;marker-end:url(#arrow)}
+.player{transition:transform var(--player-duration,.75s) cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 5px #0006)}.player circle{stroke:#fff;stroke-width:3}.player.front circle{stroke:var(--gold);stroke-width:7;filter:drop-shadow(0 0 8px #ffd166aa)}.player text{fill:white;text-anchor:middle;dominant-baseline:central;font-weight:950;font-size:23px;pointer-events:none}.path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 6;opacity:.9;marker-end:url(#arrow)}
+.training-arrows{pointer-events:none}.training-arrow{fill:none;stroke:#ffe08a;stroke-width:4;stroke-dasharray:9 7;marker-end:url(#trainingArrow);animation:trainingDash 1.1s linear infinite}.training-label{font-size:12px;font-weight:850;fill:#fff;paint-order:stroke;stroke:#102033;stroke-width:3px;stroke-linejoin:round}.training-ball{filter:drop-shadow(0 2px 4px #0009)}.training-ball circle{fill:#fff;stroke:#d9e3ed;stroke-width:2}.training-ball path{fill:none;stroke:#26394d;stroke-width:2}.training-paused .training-arrow,.training-paused .training-ball{animation-play-state:paused!important}@keyframes trainingDash{to{stroke-dashoffset:-32}}
+.training-panel{display:none;margin:12px 0 4px;padding:14px;border:1px solid #54708e;border-radius:15px;background:linear-gradient(145deg,#102238,#0b1726)}.training-panel.visible{display:block}.training-panel h3{margin:0 0 8px;color:#ffe1a0;font-size:16px}.training-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.training-task{padding:8px 10px;border-radius:10px;background:#1a3048;border:1px solid #38536f;font-size:12px;line-height:1.45}.training-task b{display:block;color:#ffe1a0;margin-bottom:2px}.training-meta{font-size:12px;color:#c5d5e7;line-height:1.6;margin-bottom:9px}.training-controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}.training-controls button{border:1px solid #536e8a;background:#203750;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800}.training-controls button.active{background:#f3c35f;color:#172638}@media(max-width:600px){.training-tasks{grid-template-columns:1fr}.training-panel{padding:10px}}
 .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.controls button{border:1px solid #405a76;background:linear-gradient(180deg,#263d57,#1a2c42);color:#eaf3ff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:800;min-height:43px;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 3px 9px #0003}.controls button:hover{border-color:#86b9ec;transform:translateY(-1px)}.controls button.active{background:linear-gradient(135deg,#ffe39a,#f3b84e);color:#182638;border-color:#ffe8b7;box-shadow:0 0 0 2px #ffd16633,0 5px 15px #0004}.controls button:active{transform:scale(.97)}
 .section-label{text-align:center;color:#8fa9c6;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;margin:18px 0 7px}.status{text-align:center;font-size:clamp(18px,3vw,22px);font-weight:900;margin:14px 0 8px;color:#ffe1a0;letter-spacing:-.02em}.desc{color:#e4edf8;line-height:1.6;min-height:55px;margin:8px 2px;padding:13px 15px;background:linear-gradient(135deg,#0d1928,#14263a);border:1px solid #304963;border-radius:14px}
 .legend{display:flex;gap:9px 16px;justify-content:center;flex-wrap:wrap;color:#d4deea;font-size:12px;padding:9px 0 3px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;box-shadow:0 0 0 2px #ffffff22}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:linear-gradient(145deg,#20364e,#17283c);border:1px solid #344e69;border-radius:15px;padding:14px}.stat b{display:block;margin-bottom:5px;font-size:15px}.muted{color:#b4c4d7;font-size:13px;line-height:1.55}
@@ -19,9 +21,11 @@ h1{text-align:center;font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin
 <rect class="court" x="35" y="25" width="530" height="600"/><path class="line" d="M35 325H565 M35 455H565"/><path class="net" d="M35 325H565"/>
 <g><rect class="zone" x="48" y="340" width="164" height="105" rx="8"/><rect class="zone" x="218" y="340" width="164" height="105" rx="8"/><rect class="zone" x="388" y="340" width="164" height="105" rx="8"/><rect class="zone" x="48" y="465" width="164" height="145" rx="8"/><rect class="zone" x="218" y="465" width="164" height="145" rx="8"/><rect class="zone" x="388" y="465" width="164" height="145" rx="8"/><g class="ztext"><text x="62" y="364">4</text><text x="232" y="364">3</text><text x="402" y="364">2</text><text x="62" y="489">5</text><text x="232" y="489">6</text><text x="402" y="489">1</text></g></g>
 <text class="mark" x="48" y="48">СТОРОНА СОПЕРНИКА</text><text class="mark" x="48" y="316">СЕТКА</text><text class="mark" x="48" y="448">3-МЕТРОВАЯ ЛИНИЯ</text><text class="mark" x="48" y="615">ЗАДНЯЯ ЛИНИЯ</text>
-<g id="paths"></g><g id="players"></g></svg></div>
+<defs><marker id="trainingArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#ffe08a" stroke-width="1.5"/></marker></defs><g id="paths"></g><g id="training-arrows" class="training-arrows"></g><g id="training-labels"></g><g id="training-ball"></g><g id="players"></g></svg></div>
 <div class="legend"><span><i class="dot" style="background:#2878d0"></i>Тимур / Вова</span><span><i class="dot" style="background:#e58a32"></i>Макс / Илья</span><span><i class="dot" style="background:#299b69"></i>Артём / Кирилл</span><span><i class="dot" style="background:#ffe04b"></i>Передняя линия по ротации</span></div>
-<div class="section-label">Режим</div><div class="controls"><button data-situation="receive" class="active">Приём</button><button data-situation="serve">Наша подача</button></div><div class="section-label">Выбрать ротацию</div><div class="controls" id="rotations"><button data-rot="0">1</button><button data-rot="1">2</button><button data-rot="2">3</button><button data-rot="3">4</button><button data-rot="4">5</button><button data-rot="5">6</button></div>
+<div class="section-label">Режим</div><div class="controls"><button data-situation="receive" class="active">Приём</button><button data-situation="serve">Наша подача</button></div><div class="controls"><button id="training-toggle" aria-pressed="false">Режим обучения: выкл.</button></div>
+<div id="training-panel" class="training-panel" aria-live="polite"><h3>Обучение · разбор текущего этапа</h3><div id="training-meta" class="training-meta"></div><div id="training-tasks" class="training-tasks"></div><div class="training-controls"><button data-speed="0.5">0.5x</button><button data-speed="1" class="active">1x</button><button data-speed="2">2x</button><button id="training-pause">Ⅱ Пауза</button></div><div class="muted" id="training-ball-note" style="margin-top:9px"></div></div>
+<div class="section-label">Выбрать ротацию</div><div class="controls" id="rotations"><button data-rot="0">1</button><button data-rot="1">2</button><button data-rot="2">3</button><button data-rot="3">4</button><button data-rot="4">5</button><button data-rot="5">6</button></div>
 <div class="section-label">Этап розыгрыша</div><div class="controls" id="phases">
 <button data-phase="start">1. Старт</button><button data-phase="prepare">2. Подготовка</button><button data-phase="move">3. Перестроение</button><button data-phase="opponent">4. Атака соперника</button><button data-phase="block">5. Блок</button><button data-phase="cover">6. Страховка скидки</button><button data-phase="backDefense">7. Защита задней линии</button></div>
 <div class="controls" id="direction-controls"><button data-direction="4" class="active">Соперник атакует из 4</button><button data-direction="2">Соперник атакует из 2</button></div>
@@ -61,8 +65,8 @@ const defense={
  5:{block4:"Тимур",block2:"Макс",cover4:"Артём",cover2:"Кирилл"},
  6:{block4:"Макс",block2:"Тимур",cover4:"Артём",cover2:"Кирилл"}
 };
-const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),nodes={};
-let rot=0,phase="start",direction=4,situation="receive",timer=null,rallyStarted=false;
+const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),trainingArrows=document.getElementById("training-arrows"),trainingLabels=document.getElementById("training-labels"),trainingBall=document.getElementById("training-ball"),nodes={};
+let rot=0,phase="start",direction=4,situation="receive",timer=null,rallyStarted=false,trainingMode=false,trainingSpeed=1,trainingPaused=false;
 for(const n of names){const g=document.createElementNS(NS,"g");g.setAttribute("class","player");const c=document.createElementNS(NS,"circle");c.setAttribute("r","29");const t=document.createElementNS(NS,"text");t.setAttribute("y","1");t.textContent=n[0];g.append(c,t);layer.append(g);nodes[n]={g,c};}
 function info(){const r=rotations[rot],loc={};Object.entries(r).forEach(([z,n])=>loc[n]=+z);return {r,loc,front:names.filter(n=>[2,3,4].includes(loc[n])),back:names.filter(n=>[1,5,6].includes(loc[n]))};}
 function basePositions(){const {loc}=info(),p={};names.forEach(n=>p[n]=zones[loc[n]].slice());return p;}
@@ -138,6 +142,33 @@ function scenario(){
  }
  return {initial,loc,front,back,p,tasks};
 }
+function shortTask(t){return t.length>21?t.slice(0,19)+"…":t;}
+function svgEl(tag,attrs,parent){const el=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el;}
+function renderTraining(s){
+ const panel=document.getElementById("training-panel");
+ panel.classList.toggle("visible",trainingMode);document.getElementById("training-toggle").textContent=trainingMode?"Режим обучения: вкл.":"Режим обучения: выкл.";
+ document.getElementById("training-toggle").setAttribute("aria-pressed",String(trainingMode));
+ document.body.classList.toggle("training-paused",trainingPaused);
+ document.documentElement.style.setProperty("--player-duration",trainingMode?(0.75/trainingSpeed)+"s":".75s");
+ trainingArrows.innerHTML="";trainingLabels.innerHTML="";trainingBall.innerHTML="";
+ if(!trainingMode)return;
+ names.forEach(n=>{const from=zones[s.loc[n]],to=s.p[n];if(Math.hypot(from[0]-to[0],from[1]-to[1])>25)svgEl("path",{d:"M"+from[0]+" "+from[1]+" L"+to[0]+" "+to[1],class:"training-arrow"},trainingArrows);});
+ names.forEach((n,i)=>{const taskText=s.tasks[n]||"Остаётся на месте";const [x,y]=s.p[n],dx=x>430?-128:34,dy=(i%2)*17-7;const text=svgEl("text",{x:x+dx,y:y+dy,class:"training-label"},trainingLabels);text.textContent=shortTask(taskText);});
+ const setter=({1:"Макс",2:"Илья",3:"Илья",4:"Илья",5:"Макс",6:"Макс"})[rot+1];
+ const attackOptions={1:"Макс: передача Тимуру на пайп или Вове в зону 4.",2:"Илья: передача Тимуру на пайп или Вове для обычной атаки.",3:"Илья: Вова атакует из зоны 2; Тимур — пайп.",4:"Илья: Вова может атаковать пайпом из зоны 1; Тимур — обычная атака из зоны 4.",5:"Макс: Вова — пайп; Тимур — обычная атака.",6:"Макс: Вова — пайп; Тимур — обычная атака."};
+ const d=defense[rot+1],cover=direction===4?d.cover4:d.cover2,blocker=direction===4?d.block4:d.block2;
+ document.getElementById("training-meta").innerHTML="<b>Ротация:</b> "+(rot+1)+" · <b>Этап:</b> "+phaseNames[phase]+"<br><b>Связующий по схеме:</b> "+setter+"<br><b>Варианты атаки:</b> "+attackOptions[rot+1]+"<br><b>Блокирующий против зоны "+direction+":</b> "+blocker+"<br><b>Страховка скидки:</b> "+(Array.isArray(cover)?cover.join(" и "):cover);
+ document.getElementById("training-tasks").innerHTML=names.map(n=>"<div class='training-task'><b>"+n+"</b>"+(s.tasks[n]||"Остаётся на своей позиции")+"</div>").join("");
+ document.querySelectorAll("[data-speed]").forEach(b=>b.classList.toggle("active",+b.dataset.speed===trainingSpeed));
+ document.getElementById("training-pause").textContent=trainingPaused?"▶ Продолжить":"Ⅱ Пауза";
+ const note=document.getElementById("training-ball-note");
+ if(["opponent","block","cover","backDefense"].includes(phase)){
+  const bx=direction===4?130:470,by=355,g=svgEl("g",{class:"training-ball"},trainingBall);
+  svgEl("circle",{cx:0,cy:0,r:12},g);svgEl("path",{d:"M-8 -7 Q0 0 8 7 M-8 7 Q0 0 8 -7"},g);
+  svgEl("animateMotion",{path:"M"+bx+" 190 L"+bx+" "+by,dur:(1.1/trainingSpeed)+"s",begin:"0s",fill:"freeze"},g);
+  note.textContent="Мяч: схематично показана только атака соперника из зоны "+direction+" к блокирующему. Другие траектории не заданы.";
+ }else note.textContent="Точные траектории подачи, приёма, передачи и нашей атаки не указаны в текущих тактических данных — они не выдумываются.";
+}
 function render(){
  const s=scenario(),p=s.p;
  names.forEach(n=>{const el=nodes[n];el.g.setAttribute("transform","translate("+p[n][0]+" "+p[n][1]+")");el.c.setAttribute("fill",colors[n]);el.g.classList.toggle("front",s.front.includes(n));el.g.setAttribute("aria-label",n+(s.front.includes(n)?", передняя линия":", задняя линия"));});
@@ -157,8 +188,12 @@ function render(){
  document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
  const d=defense[rot+1],show=(v)=>Array.isArray(v)?v.join(" и "):v,coverLine="Страховка скидки: за блоком в 4 — "+show(d.cover4)+"; за блоком в 2 — "+show(d.cover2)+". Все страхующие стоят на 3-метровой линии или чуть дальше.";
  document.getElementById("tactics").innerHTML="<b>Передняя линия по стартовой ротации:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+".<br><b>Блок 4:</b> "+d.block4+". <b>Блок 2:</b> "+d.block2+".<br><b>"+coverLine+"</b><br>При атаке соперника из зоны 4 кросс закрывают игроки исходных зон 1 и 6; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания.";
+ renderTraining(s);
 }
 function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById("auto").textContent="▶ Авто";}
+document.getElementById("training-toggle").onclick=()=>{trainingMode=!trainingMode;trainingPaused=false;render();};
+document.querySelectorAll("[data-speed]").forEach(b=>b.onclick=()=>{trainingSpeed=+b.dataset.speed;render();});
+document.getElementById("training-pause").onclick=()=>{trainingPaused=!trainingPaused;if(trainingPaused)stop();render();};
 function setPhase(v){if(v!=="start"&&v!=="prepare")rallyStarted=true;phase=v;render();}
 document.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{stop();rot=+b.dataset.rot;phase="start";rallyStarted=false;render();});
 document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{stop();setPhase(b.dataset.phase);});

@@ -12,7 +12,9 @@
 <g id="paths"></g><g id="players"></g></svg></div>
 <div class="legend"><span><i class="dot" style="background:#2878d0"></i>Тимур / Вова</span><span><i class="dot" style="background:#e58a32"></i>Макс / Илья</span><span><i class="dot" style="background:#299b69"></i>Артём / Кирилл</span><span><i class="dot" style="background:#ffe04b"></i>Передняя линия по ротации</span></div>
 <div class="section-label">Выбрать ротацию</div><div class="controls" id="rotations"><button data-rot="0">1</button><button data-rot="1">2</button><button data-rot="2">3</button><button data-rot="3">4</button><button data-rot="4">5</button><button data-rot="5">6</button></div>
-<div class="section-label">Этап розыгрыша</div><div class="controls" id="phases"><button data-phase="start">Начальная</button><button data-phase="serve">После подачи</button><button data-phase="receive">Приём</button><button data-phase="attack">Наша атака</button><button data-phase="defense">Защита</button></div>
+<div class="section-label">Этап розыгрыша</div><div class="controls" id="phases">
+<button data-phase="start">1. Старт</button><button data-phase="prepare">2. Подготовка</button><button data-phase="move">3. Перестроение</button><button data-phase="receive">4. Приём</button><button data-phase="attackPrep">5. Подготовка атаки</button><button data-phase="attack">6. Атака</button><button data-phase="opponent">7. Атака соперника</button><button data-phase="block">8. Блок</button><button data-phase="cover">9. Страховка скидки</button><button data-phase="backDefense">10. Защита задней линии</button></div>
+<div class="controls" id="direction-controls"><button data-direction="4" class="active">Соперник атакует из 4</button><button data-direction="2">Соперник атакует из 2</button></div>
 <div class="controls"><button id="prev">← Назад</button><button id="start">Начать</button><button id="next">Следующий этап →</button><button id="auto">▶ Авто</button></div>
 <div class="status" id="status"></div><div class="desc" id="description"></div>
 <div class="attack-choice"><button data-attack="front" class="active">Атака с передней линии</button><button data-attack="pipe">Пайп</button></div>
@@ -36,38 +38,122 @@ const rotations=[
 {4:"Макс",3:"Тимур",2:"Кирилл",5:"Артём",6:"Вова",1:"Илья"},
 {4:"Артём",3:"Макс",2:"Тимур",5:"Вова",6:"Илья",1:"Кирилл"}
 ];
-const names=["Тимур","Вова","Макс","Илья","Артём","Кирилл"],colors={Тимур:"#2878d0",Вова:"#2878d0",Макс:"#e58a32",Илья:"#e58a32",Артём:"#299b69",Кирилл:"#299b69"};
+const names=["Тимур","Вова","Макс","Илья","Артём","Кирилл"];
+const colors={Тимур:"#2878d0",Вова:"#2878d0",Макс:"#e58a32",Илья:"#e58a32",Артём:"#299b69",Кирилл:"#299b69"};
 const zones={4:[130,395],3:[300,395],2:[470,395],5:[130,535],6:[300,535],1:[470,535]};
-const phases=["start","serve","receive","attack","defense"],phaseNames={start:"Начальная расстановка",serve:"После нашей подачи",receive:"Приём подачи",attack:"Наша атака",defense:"Защита от атаки соперника"};
-const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),nodes={};let rot=0,phase="start",attack="front",timer=null;
+const phases=["start","prepare","move","receive","attackPrep","attack","opponent","block","cover","backDefense"];
+const phaseNames={start:"Начальная ротация",prepare:"Подготовка к приёму / подаче",move:"Перестроение после ввода мяча",receive:"Приём мяча",attackPrep:"Подготовка атаки",attack:"Атака",opponent:"Атака соперника",block:"Блок",cover:"Страховка скидки",backDefense:"Защита задней линии"};
+const defense={
+1:{block4:"Вова",block2:"Макс",cover4:"Илья",cover2:"Кирилл"},
+2:{block4:"Вова",block2:"Илья",cover4:"Артём",cover2:"Макс"},
+3:{block4:"Кирилл",block2:"Вова",cover4:"Тимур",cover2:"Артём"},
+4:{block4:"Тимур",block2:"Илья",cover4:"Макс",cover2:"Вова"},
+5:{block4:"Тимур",block2:"Макс",cover4:"Артём",cover2:"Илья"},
+6:{block4:"Макс",block2:"Тимур",cover4:"Артём",cover2:"Кирилл"}
+};
+const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),nodes={};
+let rot=0,phase="start",direction=4,timer=null;
 for(const n of names){const g=document.createElementNS(NS,"g");g.setAttribute("class","player");const c=document.createElementNS(NS,"circle");c.setAttribute("r","29");const t=document.createElementNS(NS,"text");t.setAttribute("y","1");t.textContent=n[0];g.append(c,t);layer.append(g);nodes[n]={g,c};}
-function mapRotation(){const r=rotations[rot],loc={};Object.entries(r).forEach(([z,n])=>loc[n]=+z);return {r,loc,front:names.filter(n=>[2,3,4].includes(loc[n])),back:names.filter(n=>[1,5,6].includes(loc[n]))};}
-function clampPositions(p){const out={};names.forEach(n=>out[n]=p[n].slice());for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){let a=out[names[i]],b=out[names[j]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<68){const ang=d<1?(i+j+1)*1.13:Math.atan2(dy,dx),v=(68-d)/2+1;a[0]-=Math.cos(ang)*v;a[1]-=Math.sin(ang)*v;b[0]+=Math.cos(ang)*v;b[1]+=Math.sin(ang)*v;}}names.forEach(n=>{out[n][0]=Math.max(70,Math.min(530,out[n][0]));out[n][1]=Math.max(70,Math.min(590,out[n][1]));});return out;}
-function positions(){const {loc,front}=mapRotation(),p={};names.forEach(n=>p[n]=zones[loc[n]].slice());const setter=names.filter(n=>["Макс","Илья"].includes(n)).find(n=>front.includes(n));const reserveSetter=setter==="Макс"?"Илья":"Макс";const backAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]>=5);
-if(phase==="start")return {p,front,loc,setter,reserveSetter,backAttacker};
-if(phase==="serve"){p[setter]=[300,365];p[reserveSetter]=[470,555];p.Артём=[390,580];p.Кирилл=[155,555];if(backAttacker)p[backAttacker]=[300,525];return {p,front,loc,setter,reserveSetter,backAttacker};}
-if(phase==="receive"){p[setter]=[300,365];p[reserveSetter]=[485,550];p.Кирилл=[155,545];p.Артём=[390,585];if(backAttacker)p[backAttacker]=[300,525];const frontAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]<=4);if(frontAttacker)p[frontAttacker]=loc[frontAttacker]===4?[125,395]:[475,395];return {p,front,loc,setter,reserveSetter,backAttacker};}
-if(phase==="attack"){p[setter]=[300,365];p[reserveSetter]=[485,555];p.Кирилл=[165,555];p.Артём=[395,585];const frontAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]<=4);if(frontAttacker)p[frontAttacker]=loc[frontAttacker]===4?[130,395]:[470,395];if(backAttacker)p[backAttacker]=attack==="pipe"?[300,520]:[300,560];return {p,front,loc,setter,reserveSetter,backAttacker};}
-if(phase==="defense"){p[setter]=[300,390];p[reserveSetter]=[470,540];p.Кирилл=[300,555];p.Артём=[145,585];const frontAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]<=4);if(frontAttacker)p[frontAttacker]=[loc[frontAttacker]===4?190:410,365];if(backAttacker)p[backAttacker]=[300,535];return {p,front,loc,setter,reserveSetter,backAttacker};}
-return {p,front,loc,setter,reserveSetter,backAttacker};}
-function describe(s){const {loc,setter,reserveSetter,backAttacker,front}=s;const frontAttack=names.filter(n=>["Тимур","Вова"].includes(n)&&loc[n]<=4);let text="";
-if(phase==="start")text="До свистка игроки сохраняют порядок ротации. Жёлтая обводка отмечает игроков зон 4, 3 и 2. Связующий передней линии: "+setter+"; связующий задней линии: "+reserveSetter+".";
-if(phase==="serve")text="После выполнения подачи команда переходит к игровым позициям. Передний связующий "+setter+" смещается к зоне передачи. "+reserveSetter+" остаётся игроком задней линии и помогает в защите. Нападающий задней линии: "+(backAttacker||"нет")+".";
-if(phase==="receive")text="Приём: Кирилл участвует в приёме, Артём располагается глубже и получает страховку. "+setter+" готовится организовать передачу. "+(frontAttack.length?frontAttack.join(" и ")+" готовятся к атаке с передней линии.":"Переднего нападающего из пары Тимур/Вова в этой расстановке нет.")+(backAttacker?" "+backAttacker+" — задний нападающий; оставляем ему возможность пайпа.":"");
-if(phase==="attack")text="Связующий для этой ротации: "+setter+". "+(frontAttack.length?frontAttack.join(" и ")+" — варианты атаки с передней линии. ":"")+(backAttacker?(attack==="pipe"?backAttacker+" готовит пайп: разбег начинается за трёхметровой линией, отталкивание и удар — из задней зоны.":"Пайп не выбран: "+backAttacker+" остаётся в задней линии."):"В этой ротации пайп игрока пары не предусмотрен по текущему положению.")+" Кирилл и Артём занимают позиции поддержки и страховки.";
-if(phase==="defense")text="Основной блок формируют Тимур и Вова, если они находятся на передней линии и успевают к направлению атаки. Игроки задней линии отвечают за защиту площадки; Кирилл помогает организовать защиту, Артём получает дополнительную страховку. Конкретное направление блока зависит от атаки соперника.";
-return text;}
-function render(){const s=positions(),p=clampPositions(s.p);nodes&&names.forEach(n=>{const el=nodes[n];el.g.style.transform="translate("+p[n][0]+"px,"+p[n][1]+"px)";el.c.setAttribute("fill",colors[n]);el.g.classList.toggle("front",s.front.includes(n));el.g.setAttribute("aria-label",n+(s.front.includes(n)?", передняя линия":", задняя линия"));});
-pathLayer.innerHTML="";if(phase!=="start"){names.forEach(n=>{const from=zones[s.loc[n]],to=p[n];if(Math.hypot(from[0]-to[0],from[1]-to[1])>35){const line=document.createElementNS(NS,"path");line.setAttribute("class","path");line.setAttribute("d","M"+from[0]+" "+from[1]+" L"+to[0]+" "+to[1]);pathLayer.append(line);}});}
-document.getElementById("status").textContent="Ротация "+(rot+1)+" · "+phaseNames[phase];document.getElementById("description").textContent=describe(s);
-document.querySelectorAll("[data-rot]").forEach(b=>b.classList.toggle("active",+b.dataset.rot===rot));document.querySelectorAll("[data-phase]").forEach(b=>b.classList.toggle("active",b.dataset.phase===phase));document.querySelectorAll("[data-attack]").forEach(b=>b.classList.toggle("active",b.dataset.attack===attack));
-document.getElementById("attack-note").textContent=attack==="pipe"?"Пайп: стрелка показывает выход заднего нападающего к точке разбега за трёхметровой линией. Игрок не считается игроком передней линии и не должен отталкиваться перед линией.":"Передняя атака: Тимур и Вова используют доступные позиции у сетки. Задний игрок не превращается в игрока передней линии.";
-const rows=Object.entries(s.r).sort((a,b)=>+b[0]- +a[0]);document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
-document.getElementById("tactics").innerHTML="<b>Связующий передней линии:</b> "+s.setter+". <b>Связующий задней линии:</b> "+s.reserveSetter+". <b>Передняя линия:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+". "+(rot===3?"<br><span class='warning'>Особенность ротации 4:</span> Кирилл остаётся активным участником приёма; Артём страхует глубже; Тимур готовится к атаке из зоны 4, Вова — из зоны 1.":"");}
+function rotationInfo(){const r=rotations[rot],loc={};Object.entries(r).forEach(([z,n])=>loc[n]=+z);return {r,loc,front:names.filter(n=>[2,3,4].includes(loc[n])),back:names.filter(n=>[1,5,6].includes(loc[n]))};}
+function fresh(){const {loc}=rotationInfo(),p={};names.forEach(n=>p[n]=zones[loc[n]].slice());return p;}
+function set(p,n,x,y){p[n]=[x,y];}
+function scenario(){
+ const info=rotationInfo(),p=fresh(),r=rot+1,def=defense[r];let tasks={},arrows=true;
+ const setZone=(n,z)=>set(p,n,...zones[z]);
+ if(phase==="start"){tasks={};}
+ if(phase==="prepare"){
+  if(r===1){set(p,"Макс",385,380);set(p,"Артём",300,420);tasks={"Макс":"подходит к Артёму перед обменом","Артём":"готовится перейти в зону 2"};}
+  if(r===2){set(p,"Илья",365,385);set(p,"Вова",300,420);tasks={"Илья":"подходит к Вове в третьей зоне","Вова":"сохраняет место до ввода мяча"};}
+  if(r===3){set(p,"Артём",300,585);tasks={"Артём":"глубокая страховка на 8–9 м","Кирилл":"сохраняет приёмную позицию"};}
+  if(r===4){set(p,"Кирилл",300,535);set(p,"Артём",215,585);set(p,"Илья",430,420);tasks={"Кирилл":"смещается в шестую зону","Артём":"между Максом и Кириллом, глубже","Илья":"встаёт по линии перед Кириллом"};}
+  if(r===5){set(p,"Тимур",205,390);set(p,"Макс",130,420);tasks={"Тимур":"располагается рядом с Максом","Макс":"готовится к обмену позициями"};}
+  if(r===6){set(p,"Вова",390,550);set(p,"Илья",470,585);tasks={"Вова":"подходит к Илье","Илья":"располагается рядом с Вовой"};}
+ }
+ if(["move","receive","attackPrep","attack"].includes(phase)){
+  if(r===1){setZone("Артём",2);setZone("Макс",3);setZone("Тимур",6);setZone("Кирилл",1);tasks={"Артём":"переходит в зону 2","Макс":"занимает третью зону и передаёт","Тимур":"из зоны 1 переходит в 6 для пайпа","Кирилл":"занимает освободившуюся зону 1","Вова":"вариант обычной атаки из зоны 4","Илья":"задняя линия без перестроения"};}
+  if(r===2){setZone("Вова",4);setZone("Илья",3);tasks={"Вова":"переходит из зоны 3 в 4 для атаки","Илья":"занимает зону 3 и выполняет передачу","Макс":"задняя линия остаётся без изменений","Тимур":"вариант пайпа из задней линии"};}
+  if(r===3){set(p,"Артём",300,585);setZone("Тимур",6);setZone("Макс",5);setZone("Вова",2);tasks={"Артём":"глубокая страховка 8–9 м","Вова":"остаётся атаковать из зоны 2","Тимур":"переходит в зону 6 для пайпа","Макс":"переходит в зону 5","Кирилл":"сохраняет приёмную позицию","Илья":"связующий / организует передачу"};}
+  if(r===4){setZone("Кирилл",6);set(p,"Артём",215,585);set(p,"Илья",470,395);tasks={"Кирилл":"переходит в шестую зону и принимает","Артём":"страхует глубже между Максом и Кириллом","Илья":"последний шаг во вторую зону, связующий","Вова":"вариант пайпа из задней линии","Тимур":"атака из четвёртой зоны","Макс":"страховка из пятой зоны"};}
+  if(r===5){setZone("Тимур",4);setZone("Макс",3);tasks={"Тимур":"переходит в четвёртую зону для атаки","Макс":"занимает третью зону и связывает","Вова":"вариант пайпа из шестой зоны","Артём":"страховка приёма","Кирилл":"приём и защита","Илья":"задняя линия"};}
+  if(r===6){setZone("Вова",6);setZone("Илья",5);tasks={"Вова":"переходит в шестую зону для пайпа","Илья":"переходит в пятую зону","Макс":"остаётся в третьей зоне и выполняет передачу","Тимур":"обычная атака из второй зоны","Артём":"приём и страховка","Кирилл":"защита"};}
+ }
+ if(phase==="opponent"||phase==="block"||phase==="cover"||phase==="backDefense"){
+  // Preserve the explicitly assigned block and tip-cover pair for each rotation.
+  const isFour=direction===4,blocker=isFour?def.block4:def.block2,cover=isFour?def.cover4:def.cover2;
+  const blockX=isFour?130:470;
+  if(phase==="opponent"){
+   set(p,blocker,blockX,355);set(p,cover,blockX+(isFour?35:-35),420);
+   tasks={[blocker]:"сближается с сеткой: блок зоны "+(isFour?4:2),[cover]:"готовится страховать скидку за блоком"};
+  }
+  if(phase==="block"){
+   set(p,blocker,blockX,355);
+   // The second named blocker joins only if the rotation's assignments permit it.
+   const second=isFour?def.block2:def.block4;
+   if(second!==blocker)set(p,second,isFour?470:130,355);
+   set(p,cover,blockX+(isFour?35:-35),420);
+   tasks={[blocker]:"основной блок зоны "+(isFour?4:2),[second]:"второй блокирующий / помощь у сетки",[cover]:"страхует скидку за блоком"};
+  }
+  if(phase==="cover"){
+   set(p,blocker,blockX,355);set(p,cover,blockX+(isFour?25:-25),410);
+   tasks={[blocker]:"держит блок зоны "+(isFour?4:2),[cover]:"страхует скидку за блоком"};
+  }
+  if(phase==="backDefense"){
+   set(p,blocker,blockX,355);set(p,cover,blockX+(isFour?25:-25),420);
+   const back=info.back.filter(n=>n!==cover&&n!==blocker);
+   const targets=isFour?[[300,500],[470,545],[130,565]]:[[300,500],[130,545],[470,565]];
+   back.forEach((n,i)=>set(p,n,...targets[i%targets.length]));
+   const frontOthers=names.filter(n=>!info.back.includes(n)&&n!==blocker);
+   frontOthers.forEach((n,i)=>set(p,n,...(i===0?[300,430]:[isFour?470:130,450])));
+   tasks={[blocker]:"блокирует направление атаки из зоны "+(isFour?4:2),[cover]:"страхует короткую скидку за блоком",...Object.fromEntries(back.map((n,i)=>[n,isFour?"защищает диагональ и глубину (атака из 4)":"защищает диагональ и глубину (атака из 2)"]))};
+  }
+ }
+ if(phase==="attackPrep"||phase==="attack"){
+  const setName=({1:"Макс",2:"Илья",3:"Илья",4:"Илья",5:"Макс",6:"Макс"})[r];
+  tasks[setName]="связующий: выбор передачи";
+  if(r===1){tasks["Тимур"]="вариант пайпа из шестой зоны";tasks["Вова"]="вариант атаки из четвёртой зоны";}
+  if(r===2){tasks["Тимур"]="вариант пайпа из шестой зоны";tasks["Вова"]="атака из четвёртой зоны";}
+  if(r===3){tasks["Вова"]="атака из второй зоны";tasks["Тимур"]="вариант пайпа из шестой зоны";}
+  if(r===4){tasks["Вова"]="вариант пайпа из первой зоны";tasks["Тимур"]="атака из четвёртой зоны";}
+  if(r===5){tasks["Вова"]="пайп из шестой зоны";tasks["Тимур"]="атака из четвёртой зоны";}
+  if(r===6){tasks["Вова"]="пайп из шестой зоны";tasks["Тимур"]="атака из второй зоны";}
+ }
+ return {...info,p,tasks};
+}
+function adjust(p){
+ const out={};names.forEach(n=>out[n]=p[n].slice());
+ // Resolve close pairs without changing intended court half or pushing players outside court.
+ for(let pass=0;pass<8;pass++)for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
+  const a=out[names[i]],b=out[names[j]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+  if(d<62){const ang=d<1?(i+j+1)*1.1:Math.atan2(dy,dx),v=(62-d)/2+1;a[0]-=Math.cos(ang)*v;a[1]-=Math.sin(ang)*v;b[0]+=Math.cos(ang)*v;b[1]+=Math.sin(ang)*v;}
+ }
+ names.forEach(n=>{out[n][0]=Math.max(68,Math.min(532,out[n][0]));out[n][1]=Math.max(68,Math.min(592,out[n][1]));});return out;
+}
+function render(){
+ const s=scenario(),p=adjust(s.p);
+ names.forEach(n=>{const el=nodes[n];el.g.style.transform="translate("+p[n][0]+"px,"+p[n][1]+"px)";el.c.setAttribute("fill",colors[n]);el.g.classList.toggle("front",s.front.includes(n));el.g.setAttribute("aria-label",n+(s.front.includes(n)?", передняя линия":", задняя линия"));});
+ pathLayer.innerHTML="";
+ if(phase!=="start")names.forEach(n=>{const from=zones[s.loc[n]],to=p[n];if(Math.hypot(from[0]-to[0],from[1]-to[1])>28){const line=document.createElementNS(NS,"path");line.setAttribute("class","path");line.setAttribute("d","M"+from[0]+" "+from[1]+" L"+to[0]+" "+to[1]);pathLayer.append(line);}});
+ document.getElementById("status").textContent="Ротация "+(rot+1)+" · "+phaseNames[phase];
+ const taskLines=names.filter(n=>s.tasks[n]).map(n=>n+": "+s.tasks[n]+".");
+ const defenseNote=["opponent","block","cover","backDefense"].includes(phase)?" Сторона атаки соперника: зона "+direction+".": "";
+ const special=rot===3&&["prepare","move","receive","attackPrep","attack"].includes(phase)?" В ротации 4 сохраняется заданная схема: Кирилл в приёме, Артём глубже между Кириллом и Максом, Илья выходит во 2, Тимур атакует из 4, Вова может выполнить пайп из 1.":"";
+ document.getElementById("description").textContent=(taskLines.length?taskLines.join(" "):"Игроки сохраняют исходный порядок ротации.")+defenseNote+special;
+ document.querySelectorAll("[data-rot]").forEach(b=>b.classList.toggle("active",+b.dataset.rot===rot));
+ document.querySelectorAll("[data-phase]").forEach(b=>b.classList.toggle("active",b.dataset.phase===phase));
+ document.querySelectorAll("[data-direction]").forEach(b=>b.classList.toggle("active",+b.dataset.direction===direction));
+ const rows=Object.entries(s.r).sort((a,b)=>+b[0]-+a[0]);
+ document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
+ const d=defense[rot+1],setters=({1:"Макс",2:"Илья",3:"Илья",4:"Илья",5:"Макс",6:"Макс"});
+ document.getElementById("tactics").innerHTML="<b>Передняя линия:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+". <br><b>Связующий по сценарию:</b> "+setters[rot+1]+". <br><b>Блок 4:</b> "+d.block4+". <b>Блок 2:</b> "+d.block2+". <br><b>Страховка блока 4:</b> "+d.cover4+". <b>Страховка блока 2:</b> "+d.cover2+".";
+}
 function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById("auto").textContent="▶ Авто";}
-function setPhase(p){phase=p;render();}
-document.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{stop();rot=+b.dataset.rot;render();});document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{stop();setPhase(b.dataset.phase);});document.querySelectorAll("[data-attack]").forEach(b=>b.onclick=()=>{attack=b.dataset.attack;render();});
+function setPhase(v){phase=v;render();}
+document.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{stop();rot=+b.dataset.rot;phase="start";render();});
+document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{stop();setPhase(b.dataset.phase);});
+document.querySelectorAll("[data-direction]").forEach(b=>b.onclick=()=>{direction=+b.dataset.direction;render();});
 document.getElementById("prev").onclick=()=>{stop();const i=phases.indexOf(phase);if(i>0)setPhase(phases[i-1]);else{rot=(rot+5)%6;phase="start";render();}};
 document.getElementById("next").onclick=()=>{stop();const i=phases.indexOf(phase);if(i<phases.length-1)setPhase(phases[i+1]);else{rot=(rot+1)%6;phase="start";render();}};
-document.getElementById("start").onclick=()=>{stop();phase="start";render();};document.getElementById("auto").onclick=()=>{if(timer){stop();return;}document.getElementById("auto").textContent="Ⅱ Пауза";timer=setInterval(()=>{let i=phases.indexOf(phase);if(i===phases.length-1){rot=(rot+1)%6;phase="start";}else phase=phases[i+1];render();},2400);};render();
+document.getElementById("start").onclick=()=>{stop();phase="start";render();};
+document.getElementById("auto").onclick=()=>{if(timer){stop();return;}document.getElementById("auto").textContent="Ⅱ Пауза";timer=setInterval(()=>{const i=phases.indexOf(phase);if(i===phases.length-1){rot=(rot+1)%6;phase="start";}else phase=phases[i+1];render();},2300);};
+render();
 </script></body></html>

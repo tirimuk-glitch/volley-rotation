@@ -140,7 +140,7 @@ function scenario(){
 }
 function render(){
  const s=scenario(),p=s.p;
- names.forEach(n=>{const el=nodes[n];el.g.style.transform="translate("+p[n][0]+"px,"+p[n][1]+"px)";el.c.setAttribute("fill",colors[n]);el.g.classList.toggle("front",s.front.includes(n));el.g.setAttribute("aria-label",n+(s.front.includes(n)?", передняя линия":", задняя линия"));});
+ names.forEach(n=>{const el=nodes[n];el.g.setAttribute("transform","translate("+p[n][0]+" "+p[n][1]+")");el.c.setAttribute("fill",colors[n]);el.g.classList.toggle("front",s.front.includes(n));el.g.setAttribute("aria-label",n+(s.front.includes(n)?", передняя линия":", задняя линия"));});
  pathLayer.innerHTML="";
  if(phase!=="start")names.forEach(n=>{const from=zones[s.loc[n]],to=p[n];if(Math.hypot(from[0]-to[0],from[1]-to[1])>25){const line=document.createElementNS(NS,"path");line.setAttribute("class","path");line.setAttribute("d","M"+from[0]+" "+from[1]+" L"+to[0]+" "+to[1]);pathLayer.append(line);}});
  document.getElementById("status").textContent="Ротация "+(rot+1)+" · "+phaseNames[phase];
@@ -156,7 +156,7 @@ function render(){
  const rows=Object.entries(s.initial).sort((a,b)=>+b[0]-+a[0]);
  document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
  const d=defense[rot+1],show=(v)=>Array.isArray(v)?v.join(" и "):v,coverLine="Страховка скидки: за блоком в 4 — "+show(d.cover4)+"; за блоком в 2 — "+show(d.cover2)+". Все страхующие стоят на 3-метровой линии или чуть дальше.";
- document.getElementById("tactics").innerHTML="<b>Передняя линия по стартовой ротации:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+".<br><b>Блок 4:</b> "+d.block4+". <b>Блок 2:</b> "+d.block2+".<br><b>"+coverLine+"</b><br>При атаке соперника из зоны 4 кросс закрывают игроки исходных зон 1 и 6; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания."; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания.";
+ document.getElementById("tactics").innerHTML="<b>Передняя линия по стартовой ротации:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+".<br><b>Блок 4:</b> "+d.block4+". <b>Блок 2:</b> "+d.block2+".<br><b>"+coverLine+"</b><br>При атаке соперника из зоны 4 кросс закрывают игроки исходных зон 1 и 6; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания.";
 }
 function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById("auto").textContent="▶ Авто";}
 function setPhase(v){if(v!=="start"&&v!=="prepare")rallyStarted=true;phase=v;render();}

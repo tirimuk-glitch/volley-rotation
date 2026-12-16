@@ -23,7 +23,7 @@ h1{text-align:center;font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin
 <div class="legend"><span><i class="dot" style="background:#2878d0"></i>Тимур / Вова</span><span><i class="dot" style="background:#e58a32"></i>Макс / Илья</span><span><i class="dot" style="background:#299b69"></i>Артём / Кирилл</span><span><i class="dot" style="background:#ffe04b"></i>Передняя линия по ротации</span></div>
 <div class="section-label">Режим</div><div class="controls"><button data-situation="receive" class="active">Приём</button><button data-situation="serve">Наша подача</button></div><div class="section-label">Выбрать ротацию</div><div class="controls" id="rotations"><button data-rot="0">1</button><button data-rot="1">2</button><button data-rot="2">3</button><button data-rot="3">4</button><button data-rot="4">5</button><button data-rot="5">6</button></div>
 <div class="section-label">Этап розыгрыша</div><div class="controls" id="phases">
-<button data-phase="start">1. Старт</button><button data-phase="prepare">2. Подготовка</button><button data-phase="move">3. Перестроение</button><button data-phase="receive">4. Приём</button><button data-phase="attackPrep">5. Подготовка атаки</button><button data-phase="attack">6. Атака</button><button data-phase="opponent">7. Атака соперника</button><button data-phase="block">8. Блок</button><button data-phase="cover">9. Страховка скидки</button><button data-phase="backDefense">10. Защита задней линии</button></div>
+<button data-phase="start">1. Старт</button><button data-phase="prepare">2. Подготовка</button><button data-phase="move">3. Перестроение</button><button data-phase="opponent">4. Атака соперника</button><button data-phase="block">5. Блок</button><button data-phase="cover">6. Страховка скидки</button><button data-phase="backDefense">7. Защита задней линии</button></div>
 <div class="controls" id="direction-controls"><button data-direction="4" class="active">Соперник атакует из 4</button><button data-direction="2">Соперник атакует из 2</button></div>
 <div class="controls"><button id="prev">← Назад</button><button id="start">↺ Сбросить розыгрыш</button><button id="next">Следующий этап →</button><button id="auto">▶ Авто</button></div>
 <div class="status" id="status"></div><div class="desc" id="description"></div>
@@ -50,7 +50,7 @@ const rotations=[
 const names=["Тимур","Вова","Макс","Илья","Артём","Кирилл"];
 const colors={Тимур:"#2878d0",Вова:"#2878d0",Макс:"#e58a32",Илья:"#e58a32",Артём:"#299b69",Кирилл:"#299b69"};
 const zones={4:[130,395],3:[300,395],2:[470,395],5:[130,535],6:[300,535],1:[470,535]};
-const phases=["start","prepare","move","receive","attackPrep","attack","opponent","block","cover","backDefense"];
+const phases=["start","prepare","move","opponent","block","cover","backDefense"];
 const phaseNames={start:"Начальная ротация",prepare:"До ввода мяча",move:"После ввода мяча",receive:"Приём / расстановка",attackPrep:"Подготовка атаки",attack:"Варианты атаки",opponent:"Атака соперника",block:"Блок",cover:"Страховка скидки",backDefense:"Защита задней линии"};
 // cover4/cover2 are the exact players named behind the blocker in zones 4/2.
 const defense={

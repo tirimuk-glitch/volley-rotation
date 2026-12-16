@@ -151,6 +151,7 @@ function renderTraining(s){
  document.body.classList.toggle("training-paused",trainingPaused);
  document.documentElement.style.setProperty("--player-duration",trainingMode?(0.75/trainingSpeed)+"s":".75s");
  nodes && Object.values(nodes).forEach(el=>{if(el.g.getAnimations){el.g.getAnimations().forEach(a=>{if(trainingMode&&trainingPaused)a.pause();else a.play();});}});
+ const courtSvg=document.querySelector(".court-wrap svg");if(courtSvg&&courtSvg.pauseAnimations){if(trainingMode&&trainingPaused)courtSvg.pauseAnimations();else courtSvg.unpauseAnimations();}
  trainingArrows.innerHTML="";trainingLabels.innerHTML="";trainingBall.innerHTML="";
  if(!trainingMode)return;
  names.forEach(n=>{const from=zones[s.loc[n]],to=s.p[n];if(Math.hypot(from[0]-to[0],from[1]-to[1])>25)svgEl("path",{d:"M"+from[0]+" "+from[1]+" L"+to[0]+" "+to[1],class:"training-arrow"},trainingArrows);});

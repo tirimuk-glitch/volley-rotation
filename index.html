@@ -1,55 +1,32 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#101722">
-<title>Волейбол 4–2 — тактика</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#101722"><title>Волейбол 4–2 · тренажёр</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101722;color:#f4f7fb;font-family:system-ui,-apple-system,Arial,sans-serif;text-align:center;padding:14px 10px 24px}
-h1{font-size:22px;margin:5px 0}p{color:#b8c4d4;margin:5px 0 12px;font-size:14px}
-.wrap{max-width:560px;margin:auto;background:#172333;border:1px solid #34465c;border-radius:18px;padding:10px}
-svg{width:100%;height:auto;display:block;touch-action:manipulation}.court{fill:#c98c55;stroke:#fff;stroke-width:4}.line{stroke:#fff;stroke-width:3;fill:none}.net{stroke:#f5e6d4;stroke-width:7;stroke-dasharray:7 5}
-.player{transition:transform .85s cubic-bezier(.2,.8,.2,1)}.player circle{stroke:#fff;stroke-width:3}.player text{font-size:24px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}.zone-box{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.78);stroke-width:2;stroke-dasharray:6 4}.zone-label{fill:#fff;font-size:21px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:#80552f;stroke-width:4px;stroke-linejoin:round}
-.controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:11px auto 7px}
-button{border:1px solid #52657c;background:#25364b;color:white;border-radius:11px;padding:10px 13px;font-size:15px;font-weight:650;min-width:42px}
-button.active{background:#e8a34e;color:#172333;border-color:#ffd18b}button:active{transform:scale(.97)}
-#status{font-size:17px;font-weight:750;margin:12px 0 4px}#description{font-size:13px;line-height:1.45;color:#d1dbe7;min-height:54px;margin:6px 5px}
-#server{font-size:13px;color:#bdc9d8;margin:5px}
-.legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#d4deea;margin:10px 0 3px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.small{font-size:11px;color:#91a2b8;margin-top:8px}
-.phase-title{font-size:12px;color:#aebed0;margin:12px 0 3px;text-transform:uppercase;letter-spacing:.08em}
-@media(max-width:390px){button{padding:9px 10px;font-size:14px}.wrap{padding:7px}}
-</style>
-</head>
-<body>
-<h1>Волейбольная расстановка 4–2</h1>
-<p>6 ротаций · приём · выход связующего · атака · защита</p>
-<div class="wrap">
-<svg viewBox="0 0 600 650" role="img" aria-label="Волейбольная площадка и перемещения игроков">
-<rect class="court" x="35" y="25" width="530" height="600" rx="3"/>
-<path class="line" d="M35 325H565 M35 455H565"/>
-<path class="net" d="M35 325H565"/>
-<g id="zone-markers"><rect class="zone-box" x="48" y="340" width="164" height="105" rx="8"/><rect class="zone-box" x="218" y="340" width="164" height="105" rx="8"/><rect class="zone-box" x="388" y="340" width="164" height="105" rx="8"/><rect class="zone-box" x="48" y="465" width="164" height="145" rx="8"/><rect class="zone-box" x="218" y="465" width="164" height="145" rx="8"/><rect class="zone-box" x="388" y="465" width="164" height="145" rx="8"/><g class="zone-label"><text x="60" y="363">4</text><text x="230" y="363">3</text><text x="400" y="363">2</text><text x="60" y="489">5</text><text x="230" y="489">6</text><text x="400" y="489">1</text></g></g>
-<g fill="#fff" font-size="16" font-weight="700"><text x="48" y="48">СЕТКА</text><text x="48" y="610">ЗАДНЯЯ ЛИНИЯ</text></g>
-<g id="players"></g>
-</svg>
-<div class="phase-title">Ротация</div>
-<div class="controls" id="rotations">
-<button data-i="0">1</button><button data-i="1">2</button><button data-i="2">3</button><button data-i="3">4</button><button data-i="4">5</button><button data-i="5">6</button>
-</div>
-<div class="phase-title">Игровая фаза</div>
-<div class="controls" id="phases">
-<button data-phase="start">Старт</button><button data-phase="receive">Приём</button><button data-phase="after">После приёма</button><button data-phase="attack">Атака</button><button data-phase="serve">Подача</button><button data-phase="defense">Защита</button>
-</div>
-<div class="controls">
-<button id="prev">← Ротация</button><button id="auto">▶ Авто</button><button id="next">Ротация →</button>
-</div>
-<div id="status">Ротация 1 · Старт</div><div id="server"></div>
-<div id="description"></div>
-<div class="legend"><span><i class="dot" style="background:#2878d0"></i>Тимур / Вова</span><span><i class="dot" style="background:#e58a32"></i>Макс / Илья</span><span><i class="dot" style="background:#299b69"></i>Артём / Кирилл</span></div>
-<div class="small">Схема условная. Перемещения показаны по подтверждённым правилам команды.</div>
-</div>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#f4f7fb;font:15px system-ui,-apple-system,Arial;padding:14px 10px 28px}h1{text-align:center;font-size:23px;margin:4px 0}header p{text-align:center;color:#b8c4d4;margin:4px auto 14px;max-width:760px}.app{max-width:900px;margin:auto}.panel{background:#172333;border:1px solid #34465c;border-radius:16px;padding:12px;margin:10px 0}.court-wrap{max-width:580px;margin:auto}svg{display:block;width:100%;height:auto;touch-action:manipulation}.court{fill:#c98c55;stroke:#fff;stroke-width:4}.line{stroke:#fff;stroke-width:3;fill:none}.net{stroke:#fff;stroke-width:7;stroke-dasharray:8 5}.zone{fill:#ffffff0b;stroke:#ffffffbd;stroke-width:2;stroke-dasharray:6 4}.ztext{fill:#fff;font-size:23px;font-weight:850;text-anchor:middle;paint-order:stroke;stroke:#80552f;stroke-width:4px}.mark{fill:#fff;font-size:13px;font-weight:800;letter-spacing:1px}.player{transition:transform .75s cubic-bezier(.2,.8,.2,1)}.player circle{stroke:#fff;stroke-width:3}.player.front circle{stroke:#ffe04b;stroke-width:7;filter:drop-shadow(0 0 7px #ffe04b)}.player text{fill:white;text-anchor:middle;dominant-baseline:central;font-weight:900;font-size:23px;pointer-events:none}.path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 6;opacity:.85;marker-end:url(#arrow)}.path-label{fill:#fff;font-size:12px;font-weight:700;paint-order:stroke;stroke:#172333;stroke-width:4px}.controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:9px 0}.controls button,.attack-choice button{border:1px solid #52657c;background:#25364b;color:white;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:700;min-height:42px}.controls button.active,.attack-choice button.active{background:#e8a34e;color:#172333;border-color:#ffd18b}.controls button:disabled{opacity:.35}.section-label{text-align:center;color:#9eb0c5;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 5px}.status{text-align:center;font-size:18px;font-weight:850;margin:10px 0 4px}.desc{color:#d5deea;line-height:1.5;min-height:55px;margin:6px 2px}.legend{display:flex;gap:9px 14px;justify-content:center;flex-wrap:wrap;color:#d4deea;font-size:12px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#1d2c3e;border-radius:10px;padding:10px}.stat b{display:block;margin-bottom:4px}.muted{color:#aebed0;font-size:13px;line-height:1.45}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}td,th{padding:8px 7px;border-bottom:1px solid #34465c;text-align:left}th{color:#aebed0;font-weight:700}.tag{display:inline-block;border:1px solid #60748d;border-radius:99px;padding:3px 8px;font-size:11px;color:#cbd6e4;margin:2px}.yellow{color:#ffe04b}.warning{color:#ffd27c}.attack-choice{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:8px 0}.foot{font-size:11px;color:#8fa2b8;text-align:center;margin:10px 0 0}@media(max-width:520px){body{padding:10px 7px 22px}h1{font-size:20px}.panel{padding:8px}.grid{grid-template-columns:1fr}.controls button{padding:9px 10px;font-size:13px}}
+</style></head><body><header><h1>Волейбольный тренажёр 4–2</h1><p>Шесть ротаций · начальный порядок · приём · атака · защита · перемещения игроков</p></header>
+<main class="app">
+<section class="panel"><div class="court-wrap"><svg viewBox="0 0 600 650" role="img" aria-label="Волейбольная площадка сверху">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#fff" stroke-width="1.5"/></marker></defs>
+<rect class="court" x="35" y="25" width="530" height="600"/><path class="line" d="M35 325H565 M35 455H565"/><path class="net" d="M35 325H565"/>
+<g><rect class="zone" x="48" y="340" width="164" height="105" rx="8"/><rect class="zone" x="218" y="340" width="164" height="105" rx="8"/><rect class="zone" x="388" y="340" width="164" height="105" rx="8"/><rect class="zone" x="48" y="465" width="164" height="145" rx="8"/><rect class="zone" x="218" y="465" width="164" height="145" rx="8"/><rect class="zone" x="388" y="465" width="164" height="145" rx="8"/><g class="ztext"><text x="62" y="364">4</text><text x="232" y="364">3</text><text x="402" y="364">2</text><text x="62" y="489">5</text><text x="232" y="489">6</text><text x="402" y="489">1</text></g></g>
+<text class="mark" x="48" y="48">СТОРОНА СОПЕРНИКА</text><text class="mark" x="48" y="316">СЕТКА</text><text class="mark" x="48" y="448">3-МЕТРОВАЯ ЛИНИЯ</text><text class="mark" x="48" y="615">ЗАДНЯЯ ЛИНИЯ</text>
+<g id="paths"></g><g id="players"></g></svg></div>
+<div class="legend"><span><i class="dot" style="background:#2878d0"></i>Тимур / Вова</span><span><i class="dot" style="background:#e58a32"></i>Макс / Илья</span><span><i class="dot" style="background:#299b69"></i>Артём / Кирилл</span><span><i class="dot" style="background:#ffe04b"></i>Передняя линия по ротации</span></div>
+<div class="section-label">Выбрать ротацию</div><div class="controls" id="rotations"><button data-rot="0">1</button><button data-rot="1">2</button><button data-rot="2">3</button><button data-rot="3">4</button><button data-rot="4">5</button><button data-rot="5">6</button></div>
+<div class="section-label">Этап розыгрыша</div><div class="controls" id="phases"><button data-phase="start">Начальная</button><button data-phase="serve">После подачи</button><button data-phase="receive">Приём</button><button data-phase="attack">Наша атака</button><button data-phase="defense">Защита</button></div>
+<div class="controls"><button id="prev">← Назад</button><button id="start">Начать</button><button id="next">Следующий этап →</button><button id="auto">▶ Авто</button></div>
+<div class="status" id="status"></div><div class="desc" id="description"></div>
+<div class="attack-choice"><button data-attack="front" class="active">Атака с передней линии</button><button data-attack="pipe">Пайп</button></div>
+<div class="muted" id="attack-note"></div>
+</section>
+<section class="panel"><div class="section-label">Состав и роли</div><div class="grid">
+<div class="stat"><b style="color:#75b5ff">Тимур и Вова</b><span class="muted">Основные нападающие, пайп из задней линии, основные блокирующие.</span></div>
+<div class="stat"><b style="color:#ffc078">Макс и Илья</b><span class="muted">Связующие 4–2. В каждой ротации один находится на передней линии, второй — на задней.</span></div>
+<div class="stat"><b style="color:#73d6a5">Кирилл</b><span class="muted">Приём и организация защиты.</span></div>
+<div class="stat"><b style="color:#73d6a5">Артём</b><span class="muted">Приём и защита. Приёмная зона должна быть прикрыта Кириллом и другими игроками.</span></div>
+</div></section>
+<section class="panel"><div class="section-label">Таблица текущей ротации</div><div id="rotation-table" class="table-scroll"></div><div id="tactics" class="muted" style="margin-top:10px"></div></section>
+<p class="foot">Жёлтая обводка всегда показывает переднюю линию исходной ротации, даже после перемещения. Схемы перемещений — учебная модель; спорные тактические точки требуют подтверждения тренера.</p>
+</main>
 <script>
 const rotations=[
 {4:"Вова",3:"Артём",2:"Макс",5:"Илья",6:"Кирилл",1:"Тимур"},
@@ -57,79 +34,40 @@ const rotations=[
 {4:"Кирилл",3:"Илья",2:"Вова",5:"Тимур",6:"Макс",1:"Артём"},
 {4:"Тимур",3:"Кирилл",2:"Илья",5:"Макс",6:"Артём",1:"Вова"},
 {4:"Макс",3:"Тимур",2:"Кирилл",5:"Артём",6:"Вова",1:"Илья"},
-{4:"Артём",3:"Макс",2:"Тимур",5:"Илья",6:"Вова",1:"Кирилл"}
+{4:"Артём",3:"Макс",2:"Тимур",5:"Вова",6:"Илья",1:"Кирилл"}
 ];
+const names=["Тимур","Вова","Макс","Илья","Артём","Кирилл"],colors={Тимур:"#2878d0",Вова:"#2878d0",Макс:"#e58a32",Илья:"#e58a32",Артём:"#299b69",Кирилл:"#299b69"};
 const zones={4:[130,395],3:[300,395],2:[470,395],5:[130,535],6:[300,535],1:[470,535]};
-const colors={Тимур:"#2878d0",Вова:"#2878d0",Макс:"#e58a32",Илья:"#e58a32",Артём:"#299b69",Кирилл:"#299b69"};
-const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),nodes={};
-const names=["Тимур","Вова","Макс","Илья","Артём","Кирилл"];
-for(const name of names){
- const g=document.createElementNS(NS,"g");g.setAttribute("class","player");
- const c=document.createElementNS(NS,"circle");c.setAttribute("r","32");
- const t=document.createElementNS(NS,"text");t.setAttribute("y","1");t.textContent=name[0];
- g.append(c,t);layer.append(g);nodes[name]={g,c,t};
-}
-let current=0,phase="start",timer=null;
-function getState(){
- const r=rotations[current],loc={};
- for(const [z,n] of Object.entries(r))loc[n]=Number(z);
- const pos={};
- for(const n of names)pos[n]=zones[loc[n]].slice();
- const setter=["Макс","Илья"].find(n=>loc[n]===2||loc[n]===4);
- const third=r[3];
- if(phase!=="start"&&phase!=="serve"&&setter){
-   // The setter moves from zone 2 or 4 into the setting lane at zone 3.
-   pos[setter]=[300,350];
-   // The player initially in zone 3 drops to the back row to clear the setter's route.
-   pos[third]=[300,535];
-   // Artyom is deliberately deeper, around the 8–9 m area, to judge balls drifting long.
-   if(loc["Артём"]>=5)pos["Артём"]=[300,590];
- }
- if(phase==="after"||phase==="attack"||phase==="defense"){
-   // After the pass, the player who cleared zone 3 runs into zone 2;
-   // the setter remains in the setting lane.
-   pos[third]=[470,395];
- }
- return {r,loc,pos,setter,third};
-}
-const notes={
- start:"Исходные места по ротации. Цвета и инициалы соответствуют игрокам.",
- receive:"Приём: Макс или Илья, если стоит в зоне 2 или 4, выходит к зоне 3. Игрок из зоны 3 смещается назад в 6-ю, освобождая проход. Если Артём на задней линии, он отходит глубже — примерно к 8–9 метрам, чтобы оценивать мячи на аут.",
- after:"После приёма: игрок, который освобождал зону 3, ускоряется в зону 2 вместо связующего. Связующий остаётся в зоне 3 для передачи.",
- attack:"Атака: показано расположение после приёма — связующий в зоне 3, освободивший проход игрок выходит в зону 2. Остальные индивидуальные маршруты атаки пока не дорисованы без вашей точной схемы.",
- serve:"Подача: исходная ротация. Подаёт игрок из зоны 1.",
- defense:"Защита: показана подтверждённая базовая расстановка после приёма. Направления блока и страховки сопернической атаки можно добавить по вашим отдельным правилам."
-};
-function separatePlayers(input){
- const p=Object.fromEntries(names.map(n=>[n,input[n].slice()]));
- // Keep every circle fully inside the court and at least 68 px from every other circle.
- for(let pass=0;pass<36;pass++){
-  let moved=false;
-  for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
-   const a=p[names[i]],b=p[names[j]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
-   if(d<68){const angle=d<.01?(i+j+1)*1.17:Math.atan2(dy,dx),push=(68-d)/2+1; a[0]-=Math.cos(angle)*push;a[1]-=Math.sin(angle)*push;b[0]+=Math.cos(angle)*push;b[1]+=Math.sin(angle)*push;moved=true;}
-  }
-  for(const n of names){p[n][0]=Math.max(72,Math.min(528,p[n][0]));p[n][1]=Math.max(72,Math.min(590,p[n][1]));}
-  if(!moved)break;
- }
- return p;
-}
-function render(){
- const s=getState(),safePos=separatePlayers(s.pos);
- for(const n of names){const p=safePos[n],node=nodes[n];node.g.style.transform=`translate(${p[0]}px,${p[1]}px)`;node.c.setAttribute("fill",colors[n]);node.g.setAttribute("aria-label",n);}
- document.getElementById("status").textContent="Ротация "+(current+1)+" · "+({start:"Старт",receive:"Приём",after:"После приёма",attack:"Атака",serve:"Подача",defense:"Защита"}[phase]);
- document.getElementById("server").textContent="Подаёт: "+s.r[1]+" · зона 1";
- document.getElementById("description").textContent=notes[phase];
- document.querySelectorAll("#rotations button").forEach((b,j)=>b.classList.toggle("active",j===current));
- document.querySelectorAll("#phases button").forEach(b=>b.classList.toggle("active",b.dataset.phase===phase));
-}
-function stopAuto(){if(timer){clearInterval(timer);timer=null;}document.getElementById("auto").textContent="▶ Авто";}
-function showRotation(i){current=(i+6)%6;render();}
-document.querySelectorAll("#rotations button").forEach(b=>b.addEventListener("click",()=>{stopAuto();showRotation(Number(b.dataset.i));}));
-document.querySelectorAll("#phases button").forEach(b=>b.addEventListener("click",()=>{stopAuto();phase=b.dataset.phase;render();}));
-document.getElementById("prev").addEventListener("click",()=>{stopAuto();showRotation(current-1);});
-document.getElementById("next").addEventListener("click",()=>{stopAuto();showRotation(current+1);});
-document.getElementById("auto").addEventListener("click",()=>{if(timer){stopAuto();return;}document.getElementById("auto").textContent="Ⅱ Пауза";timer=setInterval(()=>{current=(current+1)%6;render();},2200);});
-render();
-</script>
-</body></html>
+const phases=["start","serve","receive","attack","defense"],phaseNames={start:"Начальная расстановка",serve:"После нашей подачи",receive:"Приём подачи",attack:"Наша атака",defense:"Защита от атаки соперника"};
+const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),nodes={};let rot=0,phase="start",attack="front",timer=null;
+for(const n of names){const g=document.createElementNS(NS,"g");g.setAttribute("class","player");const c=document.createElementNS(NS,"circle");c.setAttribute("r","29");const t=document.createElementNS(NS,"text");t.setAttribute("y","1");t.textContent=n[0];g.append(c,t);layer.append(g);nodes[n]={g,c};}
+function mapRotation(){const r=rotations[rot],loc={};Object.entries(r).forEach(([z,n])=>loc[n]=+z);return {r,loc,front:names.filter(n=>[2,3,4].includes(loc[n])),back:names.filter(n=>[1,5,6].includes(loc[n]))};}
+function clampPositions(p){const out={};names.forEach(n=>out[n]=p[n].slice());for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){let a=out[names[i]],b=out[names[j]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<68){const ang=d<1?(i+j+1)*1.13:Math.atan2(dy,dx),v=(68-d)/2+1;a[0]-=Math.cos(ang)*v;a[1]-=Math.sin(ang)*v;b[0]+=Math.cos(ang)*v;b[1]+=Math.sin(ang)*v;}}names.forEach(n=>{out[n][0]=Math.max(70,Math.min(530,out[n][0]));out[n][1]=Math.max(70,Math.min(590,out[n][1]));});return out;}
+function positions(){const {loc,front}=mapRotation(),p={};names.forEach(n=>p[n]=zones[loc[n]].slice());const setter=names.filter(n=>["Макс","Илья"].includes(n)).find(n=>front.includes(n));const reserveSetter=setter==="Макс"?"Илья":"Макс";const backAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]>=5);
+if(phase==="start")return {p,front,loc,setter,reserveSetter,backAttacker};
+if(phase==="serve"){p[setter]=[300,365];p[reserveSetter]=[470,555];p.Артём=[390,580];p.Кирилл=[155,555];if(backAttacker)p[backAttacker]=[300,525];return {p,front,loc,setter,reserveSetter,backAttacker};}
+if(phase==="receive"){p[setter]=[300,365];p[reserveSetter]=[485,550];p.Кирилл=[155,545];p.Артём=[390,585];if(backAttacker)p[backAttacker]=[300,525];const frontAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]<=4);if(frontAttacker)p[frontAttacker]=loc[frontAttacker]===4?[125,395]:[475,395];return {p,front,loc,setter,reserveSetter,backAttacker};}
+if(phase==="attack"){p[setter]=[300,365];p[reserveSetter]=[485,555];p.Кирилл=[165,555];p.Артём=[395,585];const frontAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]<=4);if(frontAttacker)p[frontAttacker]=loc[frontAttacker]===4?[130,395]:[470,395];if(backAttacker)p[backAttacker]=attack==="pipe"?[300,520]:[300,560];return {p,front,loc,setter,reserveSetter,backAttacker};}
+if(phase==="defense"){p[setter]=[300,390];p[reserveSetter]=[470,540];p.Кирилл=[300,555];p.Артём=[145,585];const frontAttacker=names.filter(n=>["Тимур","Вова"].includes(n)).find(n=>loc[n]<=4);if(frontAttacker)p[frontAttacker]=[loc[frontAttacker]===4?190:410,365];if(backAttacker)p[backAttacker]=[300,535];return {p,front,loc,setter,reserveSetter,backAttacker};}
+return {p,front,loc,setter,reserveSetter,backAttacker};}
+function describe(s){const {loc,setter,reserveSetter,backAttacker,front}=s;const frontAttack=names.filter(n=>["Тимур","Вова"].includes(n)&&loc[n]<=4);let text="";
+if(phase==="start")text="До свистка игроки сохраняют порядок ротации. Жёлтая обводка отмечает игроков зон 4, 3 и 2. Связующий передней линии: "+setter+"; связующий задней линии: "+reserveSetter+".";
+if(phase==="serve")text="После выполнения подачи команда переходит к игровым позициям. Передний связующий "+setter+" смещается к зоне передачи. "+reserveSetter+" остаётся игроком задней линии и помогает в защите. Нападающий задней линии: "+(backAttacker||"нет")+".";
+if(phase==="receive")text="Приём: Кирилл участвует в приёме, Артём располагается глубже и получает страховку. "+setter+" готовится организовать передачу. "+(frontAttack.length?frontAttack.join(" и ")+" готовятся к атаке с передней линии.":"Переднего нападающего из пары Тимур/Вова в этой расстановке нет.")+(backAttacker?" "+backAttacker+" — задний нападающий; оставляем ему возможность пайпа.":"");
+if(phase==="attack")text="Связующий для этой ротации: "+setter+". "+(frontAttack.length?frontAttack.join(" и ")+" — варианты атаки с передней линии. ":"")+(backAttacker?(attack==="pipe"?backAttacker+" готовит пайп: разбег начинается за трёхметровой линией, отталкивание и удар — из задней зоны.":"Пайп не выбран: "+backAttacker+" остаётся в задней линии."):"В этой ротации пайп игрока пары не предусмотрен по текущему положению.")+" Кирилл и Артём занимают позиции поддержки и страховки.";
+if(phase==="defense")text="Основной блок формируют Тимур и Вова, если они находятся на передней линии и успевают к направлению атаки. Игроки задней линии отвечают за защиту площадки; Кирилл помогает организовать защиту, Артём получает дополнительную страховку. Конкретное направление блока зависит от атаки соперника.";
+return text;}
+function render(){const s=positions(),p=clampPositions(s.p);nodes&&names.forEach(n=>{const el=nodes[n];el.g.style.transform="translate("+p[n][0]+"px,"+p[n][1]+"px)";el.c.setAttribute("fill",colors[n]);el.g.classList.toggle("front",s.front.includes(n));el.g.setAttribute("aria-label",n+(s.front.includes(n)?", передняя линия":", задняя линия"));});
+pathLayer.innerHTML="";if(phase!=="start"){names.forEach(n=>{const from=zones[s.loc[n]],to=p[n];if(Math.hypot(from[0]-to[0],from[1]-to[1])>35){const line=document.createElementNS(NS,"path");line.setAttribute("class","path");line.setAttribute("d","M"+from[0]+" "+from[1]+" L"+to[0]+" "+to[1]);pathLayer.append(line);}});}
+document.getElementById("status").textContent="Ротация "+(rot+1)+" · "+phaseNames[phase];document.getElementById("description").textContent=describe(s);
+document.querySelectorAll("[data-rot]").forEach(b=>b.classList.toggle("active",+b.dataset.rot===rot));document.querySelectorAll("[data-phase]").forEach(b=>b.classList.toggle("active",b.dataset.phase===phase));document.querySelectorAll("[data-attack]").forEach(b=>b.classList.toggle("active",b.dataset.attack===attack));
+document.getElementById("attack-note").textContent=attack==="pipe"?"Пайп: стрелка показывает выход заднего нападающего к точке разбега за трёхметровой линией. Игрок не считается игроком передней линии и не должен отталкиваться перед линией.":"Передняя атака: Тимур и Вова используют доступные позиции у сетки. Задний игрок не превращается в игрока передней линии.";
+const rows=Object.entries(s.r).sort((a,b)=>+b[0]- +a[0]);document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
+document.getElementById("tactics").innerHTML="<b>Связующий передней линии:</b> "+s.setter+". <b>Связующий задней линии:</b> "+s.reserveSetter+". <b>Передняя линия:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+". "+(rot===3?"<br><span class='warning'>Особенность ротации 4:</span> Кирилл остаётся активным участником приёма; Артём страхует глубже; Тимур готовится к атаке из зоны 4, Вова — из зоны 1.":"");}
+function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById("auto").textContent="▶ Авто";}
+function setPhase(p){phase=p;render();}
+document.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{stop();rot=+b.dataset.rot;render();});document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{stop();setPhase(b.dataset.phase);});document.querySelectorAll("[data-attack]").forEach(b=>b.onclick=()=>{attack=b.dataset.attack;render();});
+document.getElementById("prev").onclick=()=>{stop();const i=phases.indexOf(phase);if(i>0)setPhase(phases[i-1]);else{rot=(rot+5)%6;phase="start";render();}};
+document.getElementById("next").onclick=()=>{stop();const i=phases.indexOf(phase);if(i<phases.length-1)setPhase(phases[i+1]);else{rot=(rot+1)%6;phase="start";render();}};
+document.getElementById("start").onclick=()=>{stop();phase="start";render();};document.getElementById("auto").onclick=()=>{if(timer){stop();return;}document.getElementById("auto").textContent="Ⅱ Пауза";timer=setInterval(()=>{let i=phases.indexOf(phase);if(i===phases.length-1){rot=(rot+1)%6;phase="start";}else phase=phases[i+1];render();},2400);};render();
+</script></body></html>

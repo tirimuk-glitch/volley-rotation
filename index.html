@@ -52,7 +52,7 @@ const defense={
 6:{block4:"Макс",block2:"Тимур",cover4:"Артём",cover2:"Кирилл"}
 };
 const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),nodes={};
-let rot=0,phase="start",direction=4,timer=null;
+let rot=0,phase="start",direction=4,attackMode="front",timer=null;
 for(const n of names){const g=document.createElementNS(NS,"g");g.setAttribute("class","player");const c=document.createElementNS(NS,"circle");c.setAttribute("r","29");const t=document.createElementNS(NS,"text");t.setAttribute("y","1");t.textContent=n[0];g.append(c,t);layer.append(g);nodes[n]={g,c};}
 function rotationInfo(){const r=rotations[rot],loc={};Object.entries(r).forEach(([z,n])=>loc[n]=+z);return {r,loc,front:names.filter(n=>[2,3,4].includes(loc[n])),back:names.filter(n=>[1,5,6].includes(loc[n]))};}
 function fresh(){const {loc}=rotationInfo(),p={};names.forEach(n=>p[n]=zones[loc[n]].slice());return p;}
@@ -116,6 +116,7 @@ function scenario(){
   if(r===4){tasks["Вова"]="вариант пайпа из первой зоны";tasks["Тимур"]="атака из четвёртой зоны";}
   if(r===5){tasks["Вова"]="пайп из шестой зоны";tasks["Тимур"]="атака из четвёртой зоны";}
   if(r===6){tasks["Вова"]="пайп из шестой зоны";tasks["Тимур"]="атака из второй зоны";}
+  if(phase==="attack"&&attackMode==="pipe"){const runner=({1:"Тимур",2:"Тимур",3:"Тимур",4:"Вова",5:"Вова",6:"Вова"})[r];set(p,runner,300,545);tasks[runner]="разбег для пайпа начинается за трёхметровой линией";}
  }
  return {...info,p,tasks};
 }
@@ -138,9 +139,11 @@ function render(){
  const defenseNote=["opponent","block","cover","backDefense"].includes(phase)?" Сторона атаки соперника: зона "+direction+".": "";
  const special=rot===3&&["prepare","move","receive","attackPrep","attack"].includes(phase)?" В ротации 4 сохраняется заданная схема: Кирилл в приёме, Артём глубже между Кириллом и Максом, Илья выходит во 2, Тимур атакует из 4, Вова может выполнить пайп из 1.":"";
  document.getElementById("description").textContent=(taskLines.length?taskLines.join(" "):"Игроки сохраняют исходный порядок ротации.")+defenseNote+special;
+ document.getElementById("attack-note").textContent=attackMode==="pipe"?"Выбран пайп: нападающий остаётся игроком задней линии; точка разбега и отталкивание находятся за трёхметровой линией.":"Выбрана атака с передней линии: задний игрок не переносится в переднюю зону для удара.";
  document.querySelectorAll("[data-rot]").forEach(b=>b.classList.toggle("active",+b.dataset.rot===rot));
  document.querySelectorAll("[data-phase]").forEach(b=>b.classList.toggle("active",b.dataset.phase===phase));
  document.querySelectorAll("[data-direction]").forEach(b=>b.classList.toggle("active",+b.dataset.direction===direction));
+ document.querySelectorAll("[data-attack]").forEach(b=>b.classList.toggle("active",b.dataset.attack===attackMode));
  const rows=Object.entries(s.r).sort((a,b)=>+b[0]-+a[0]);
  document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
  const d=defense[rot+1],setters=({1:"Макс",2:"Илья",3:"Илья",4:"Илья",5:"Макс",6:"Макс"});
@@ -151,6 +154,7 @@ function setPhase(v){phase=v;render();}
 document.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{stop();rot=+b.dataset.rot;phase="start";render();});
 document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{stop();setPhase(b.dataset.phase);});
 document.querySelectorAll("[data-direction]").forEach(b=>b.onclick=()=>{direction=+b.dataset.direction;render();});
+document.querySelectorAll("[data-attack]").forEach(b=>b.onclick=()=>{attackMode=b.dataset.attack;render();});
 document.getElementById("prev").onclick=()=>{stop();const i=phases.indexOf(phase);if(i>0)setPhase(phases[i-1]);else{rot=(rot+5)%6;phase="start";render();}};
 document.getElementById("next").onclick=()=>{stop();const i=phases.indexOf(phase);if(i<phases.length-1)setPhase(phases[i+1]);else{rot=(rot+1)%6;phase="start";render();}};
 document.getElementById("start").onclick=()=>{stop();phase="start";render();};

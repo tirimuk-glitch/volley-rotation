@@ -86,7 +86,7 @@ function scenario(){
   if(num===6&&situation==="receive"){task("Илья","остаётся в исходной зоне 6 и принимает");task("Вова","остаётся в исходной зоне 5 до завершения приёма");}
  }
  // Exactly the named changes after the ball is put into play.
- if((phase!=="start"&&phase!=="prepare")||rallyStarted){
+ if((phase!=="start"&&phase!=="prepare")||(rallyStarted&&num!==6)){
   if(num===1){place(p,"Артём",...zones[2]);place(p,"Макс",...zones[3]);place(p,"Тимур",...zones[6]);place(p,"Кирилл",...zones[1]);task("Артём","переходит в зону 2");task("Макс","переходит в зону 3 и связывает");task("Тимур","меняется с Кириллом: зона 1 → зона 6 для пайпа");task("Кирилл","меняется с Тимуром: зона 6 → зона 1");}
   if(num===2){place(p,"Вова",...zones[4]);place(p,"Илья",...zones[3]);task("Вова","переходит из зоны 3 в зону 4 для обычной атаки");task("Илья","переходит из зоны 4 в зону 3 и выполняет передачу");}
   if(num===3){

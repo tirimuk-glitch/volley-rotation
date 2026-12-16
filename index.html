@@ -1,8 +1,18 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#101722"><title>Волейбол 4–2 · тренажёр</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2b40 0%,#101722 58%);color:#f4f7fb;font:15px system-ui,-apple-system,Arial;padding:14px 10px 28px}h1{text-align:center;font-size:23px;margin:4px 0}header p{text-align:center;color:#b8c4d4;margin:4px auto 14px;max-width:760px}.app{max-width:900px;margin:auto}.panel{background:linear-gradient(145deg,#1b2a3d,#152131);border:1px solid #3a506b;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 10px 28px #0003}.court-wrap{max-width:580px;margin:auto}svg{display:block;width:100%;height:auto;touch-action:manipulation}.court{fill:#c98c55;stroke:#fff;stroke-width:4}.line{stroke:#fff;stroke-width:3;fill:none}.net{stroke:#fff;stroke-width:7;stroke-dasharray:8 5}.zone{fill:#ffffff0b;stroke:#ffffffbd;stroke-width:2;stroke-dasharray:6 4}.ztext{fill:#fff;font-size:23px;font-weight:850;text-anchor:middle;paint-order:stroke;stroke:#80552f;stroke-width:4px}.mark{fill:#fff;font-size:13px;font-weight:800;letter-spacing:1px}.player{transition:transform .75s cubic-bezier(.2,.8,.2,1)}.player circle{stroke:#fff;stroke-width:3}.player.front circle{stroke:#ffe04b;stroke-width:7;filter:drop-shadow(0 0 7px #ffe04b)}.player text{fill:white;text-anchor:middle;dominant-baseline:central;font-weight:900;font-size:23px;pointer-events:none}.path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 6;opacity:.85;marker-end:url(#arrow)}.path-label{fill:#fff;font-size:12px;font-weight:700;paint-order:stroke;stroke:#172333;stroke-width:4px}.controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:9px 0}.controls button,.attack-choice button{border:1px solid #52657c;background:#25364b;color:white;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:750;min-height:44px;transition:background .18s,border-color .18s,transform .18s;box-shadow:0 2px 6px #0002}.controls button.active,.attack-choice button.active{background:linear-gradient(135deg,#ffd27b,#e8a34e);color:#172333;border-color:#ffe0a6;box-shadow:0 0 0 2px #e8a34e33,0 4px 12px #0003;transform:translateY(-1px)}.controls button:active,.attack-choice button:active{transform:scale(.97)}.controls button:disabled{opacity:.35}.section-label{text-align:center;color:#9eb0c5;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 5px}.status{text-align:center;font-size:19px;font-weight:850;margin:12px 0 6px;color:#ffe0a6}.desc{color:#e0e8f2;line-height:1.55;min-height:55px;margin:8px 2px;padding:11px 12px;background:#101b2a;border:1px solid #30445b;border-radius:12px}.legend{display:flex;gap:9px 14px;justify-content:center;flex-wrap:wrap;color:#d4deea;font-size:12px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:linear-gradient(145deg,#22344a,#1a293b);border:1px solid #344b64;border-radius:12px;padding:12px}.stat b{display:block;margin-bottom:4px}.muted{color:#aebed0;font-size:13px;line-height:1.45}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}td,th{padding:8px 7px;border-bottom:1px solid #34465c;text-align:left}th{color:#aebed0;font-weight:700}.tag{display:inline-block;border:1px solid #60748d;border-radius:99px;padding:3px 8px;font-size:11px;color:#cbd6e4;margin:2px}.yellow{color:#ffe04b}.warning{color:#ffd27c}.attack-choice{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:8px 0}.foot{font-size:11px;color:#8fa2b8;text-align:center;margin:10px 0 0}@media(max-width:520px){body{padding:10px 7px 22px}h1{font-size:20px}.panel{padding:8px}.grid{grid-template-columns:1fr}.controls button{padding:9px 10px;font-size:13px}}
-</style></head><body><header><h1>Волейбольный тренажёр 4–2</h1><p>Шесть ротаций · только заданные перестроения · приём · подача · блок · страховка</p></header>
+:root{color-scheme:dark;--bg:#080f1c;--text:#f4f8ff;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#24466b 0%,#101b2c 42%,#080f1c 78%);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;padding:18px 12px 34px}
+h1{text-align:center;font-size:clamp(23px,4vw,31px);letter-spacing:-.04em;margin:5px 0}header p{text-align:center;color:#b8c9dd;margin:6px auto 18px;max-width:760px;font-size:14px}.app{max-width:980px;margin:auto}
+.panel{background:linear-gradient(145deg,rgba(23,40,61,.97),rgba(13,25,41,.98));border:1px solid #314963;border-radius:22px;padding:17px;margin:14px 0;box-shadow:0 18px 48px #0005,inset 0 1px #ffffff0a}
+.court-wrap{max-width:590px;margin:auto;padding:8px;border-radius:18px;background:linear-gradient(145deg,#172b43,#0d1929);border:1px solid #344d69}svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.court{fill:#b87843;stroke:#f6e8d5;stroke-width:4}.line{stroke:#fff;stroke-width:3;fill:none;opacity:.9}.net{stroke:#fff;stroke-width:7;stroke-dasharray:8 5}.zone{fill:#ffffff0b;stroke:#ffffffbd;stroke-width:2;stroke-dasharray:6 4}.ztext{fill:#fff;font-size:23px;font-weight:850;text-anchor:middle;paint-order:stroke;stroke:#80552f;stroke-width:4px}.mark{fill:#fff;font-size:13px;font-weight:800;letter-spacing:1px}
+.player{transition:transform .75s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 5px #0006)}.player circle{stroke:#fff;stroke-width:3}.player.front circle{stroke:var(--gold);stroke-width:7;filter:drop-shadow(0 0 8px #ffd166aa)}.player text{fill:white;text-anchor:middle;dominant-baseline:central;font-weight:950;font-size:23px;pointer-events:none}.path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 6;opacity:.9;marker-end:url(#arrow)}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.controls button{border:1px solid #405a76;background:linear-gradient(180deg,#263d57,#1a2c42);color:#eaf3ff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:800;min-height:43px;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 3px 9px #0003}.controls button:hover{border-color:#86b9ec;transform:translateY(-1px)}.controls button.active{background:linear-gradient(135deg,#ffe39a,#f3b84e);color:#182638;border-color:#ffe8b7;box-shadow:0 0 0 2px #ffd16633,0 5px 15px #0004}.controls button:active{transform:scale(.97)}
+.section-label{text-align:center;color:#8fa9c6;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;margin:18px 0 7px}.status{text-align:center;font-size:clamp(18px,3vw,22px);font-weight:900;margin:14px 0 8px;color:#ffe1a0;letter-spacing:-.02em}.desc{color:#e4edf8;line-height:1.6;min-height:55px;margin:8px 2px;padding:13px 15px;background:linear-gradient(135deg,#0d1928,#14263a);border:1px solid #304963;border-radius:14px}
+.legend{display:flex;gap:9px 16px;justify-content:center;flex-wrap:wrap;color:#d4deea;font-size:12px;padding:9px 0 3px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;box-shadow:0 0 0 2px #ffffff22}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:linear-gradient(145deg,#20364e,#17283c);border:1px solid #344e69;border-radius:15px;padding:14px}.stat b{display:block;margin-bottom:5px;font-size:15px}.muted{color:#b4c4d7;font-size:13px;line-height:1.55}
+.table-scroll{overflow-x:auto;border:1px solid #30465e;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px;background:#0f1c2b}td,th{padding:10px 9px;border-bottom:1px solid #2a4057;text-align:left}th{color:#aebed0;font-weight:800;background:#1a2c41}tr:last-child td{border-bottom:0}.tag{display:inline-block;border:1px solid #60748d;border-radius:99px;padding:3px 8px;font-size:11px;color:#cbd6e4;margin:2px}.yellow{color:#ffe04b}.warning{color:#ffd27c}.foot{font-size:11px;color:#8298b2;text-align:center;margin:14px 0 0}
+@media(max-width:600px){body{padding:12px 8px 24px}h1{font-size:22px}.panel{padding:11px;border-radius:17px}.court-wrap{padding:3px}.grid{grid-template-columns:1fr}.controls{gap:6px}.controls button{padding:9px 10px;font-size:12px;min-height:41px}.desc{font-size:13px;padding:11px}.section-label{margin-top:15px}}</style></head><body><header><h1>Волейбольный тренажёр 4–2</h1><p>Шесть ротаций · только заданные перестроения · приём · подача · блок · страховка</p></header>
 <main class="app">
 <section class="panel"><div class="court-wrap"><svg viewBox="0 0 600 650" role="img" aria-label="Волейбольная площадка сверху">
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#fff" stroke-width="1.5"/></marker></defs>
@@ -15,9 +25,8 @@
 <div class="section-label">Этап розыгрыша</div><div class="controls" id="phases">
 <button data-phase="start">1. Старт</button><button data-phase="prepare">2. Подготовка</button><button data-phase="move">3. Перестроение</button><button data-phase="receive">4. Приём</button><button data-phase="attackPrep">5. Подготовка атаки</button><button data-phase="attack">6. Атака</button><button data-phase="opponent">7. Атака соперника</button><button data-phase="block">8. Блок</button><button data-phase="cover">9. Страховка скидки</button><button data-phase="backDefense">10. Защита задней линии</button></div>
 <div class="controls" id="direction-controls"><button data-direction="4" class="active">Соперник атакует из 4</button><button data-direction="2">Соперник атакует из 2</button></div>
-<div class="controls"><button id="prev">← Назад</button><button id="start">Начать</button><button id="next">Следующий этап →</button><button id="auto">▶ Авто</button></div>
+<div class="controls"><button id="prev">← Назад</button><button id="start">↺ Сбросить розыгрыш</button><button id="next">Следующий этап →</button><button id="auto">▶ Авто</button></div>
 <div class="status" id="status"></div><div class="desc" id="description"></div>
-<div class="attack-choice"><button data-attack="front" class="active">Атака с передней линии</button><button data-attack="pipe">Пайп</button></div>
 <div class="muted" id="attack-note"></div>
 </section>
 <section class="panel"><div class="section-label">Состав и роли</div><div class="grid">
@@ -45,15 +54,15 @@ const phases=["start","prepare","move","receive","attackPrep","attack","opponent
 const phaseNames={start:"Начальная ротация",prepare:"До ввода мяча",move:"После ввода мяча",receive:"Приём / расстановка",attackPrep:"Подготовка атаки",attack:"Варианты атаки",opponent:"Атака соперника",block:"Блок",cover:"Страховка скидки",backDefense:"Защита задней линии"};
 // cover4/cover2 are the exact players named behind the blocker in zones 4/2.
 const defense={
- 1:{block4:"Вова",block2:"Макс",optional2:true,cover4:"Илья",cover2:"Кирилл"},
- 2:{block4:"Вова",block2:"Илья",cover4:"Артём",cover2:"Макс"},
- 3:{block4:"Кирилл",block2:"Вова",optional4:true,cover4:"Тимур",cover2:"Артём"},
+ 1:{block4:"Вова",block2:"Макс",cover4:"Илья",cover2:["Артём","Кирилл"]},
+ 2:{block4:"Вова",block2:"Илья",cover4:"Кирилл",cover2:"Артём"},
+ 3:{block4:"Кирилл",block2:"Вова",cover4:"Макс",cover2:"Артём"},
  4:{block4:"Тимур",block2:"Илья",cover4:"Макс",cover2:"Вова"},
- 5:{block4:"Тимур",block2:"Макс",cover4:"Артём",cover2:"Илья"},
+ 5:{block4:"Тимур",block2:"Макс",cover4:"Артём",cover2:"Кирилл"},
  6:{block4:"Макс",block2:"Тимур",cover4:"Артём",cover2:"Кирилл"}
 };
 const NS="http://www.w3.org/2000/svg",layer=document.getElementById("players"),pathLayer=document.getElementById("paths"),nodes={};
-let rot=0,phase="start",direction=4,attackMode="front",situation="receive",timer=null,rallyStarted=false;
+let rot=0,phase="start",direction=4,situation="receive",timer=null,rallyStarted=false;
 for(const n of names){const g=document.createElementNS(NS,"g");g.setAttribute("class","player");const c=document.createElementNS(NS,"circle");c.setAttribute("r","29");const t=document.createElementNS(NS,"text");t.setAttribute("y","1");t.textContent=n[0];g.append(c,t);layer.append(g);nodes[n]={g,c};}
 function info(){const r=rotations[rot],loc={};Object.entries(r).forEach(([z,n])=>loc[n]=+z);return {r,loc,front:names.filter(n=>[2,3,4].includes(loc[n])),back:names.filter(n=>[1,5,6].includes(loc[n]))};}
 function basePositions(){const {loc}=info(),p={};names.forEach(n=>p[n]=zones[loc[n]].slice());return p;}
@@ -81,7 +90,7 @@ function scenario(){
    // On serve, only this explicitly named exchange is made; on receive it is also made.
    place(p,"Тимур",...zones[6]);place(p,"Макс",...zones[5]);task("Тимур","переходит в зону 6 для пайпа");task("Макс","переходит в зону 5");task("Вова","остаётся во 2 зоне для атаки"); 
   }
-  if(num===4){place(p,"Кирилл",300,535);place(p,"Артём",215,585);place(p,"Илья",470,395);task("Кирилл","в зоне 6");task("Артём","между Максом и Кириллом на глубине 8–9 м");task("Илья","делает последний шаг в зону 2 и связывает");}
+  if(num===4){place(p,"Кирилл",300,535);place(p,"Артём",215,585);place(p,"Илья",300,395);task("Кирилл","в зоне 6");task("Артём","между Максом и Кириллом на глубине 8–9 м");task("Илья","после подготовки Кирилла на перестроении идёт в зону 3 и связывает");}
   if(num===5){place(p,"Тимур",...zones[4]);place(p,"Макс",...zones[3]);task("Тимур","переходит в зону 4 для обычной атаки");task("Макс","переходит в зону 3 и связывает");}
   if(num===6){place(p,"Вова",...zones[6]);place(p,"Илья",...zones[5]);task("Вова","меняется с Ильёй и занимает зону 6 для пайпа");task("Илья","меняется с Вовой и занимает зону 5");}
  }
@@ -98,7 +107,7 @@ function scenario(){
    6:"Макс: Вова — пайп; Тимур — обычная атака."
   };
   task(setter,options[num]);
-  if(phase==="attack")task("Атака",attackMode==="pipe"?"Выбран пайп: атакует только назначенный для этой ротации игрок задней линии.":"Выбрана обычная атака: используется только названный для этой ротации нападающий.");
+  if(phase==="attack")task("Атака","Выполняется вариант атаки, предусмотренный этой ротацией: "+options[num]);
  }
  // Defence: only the specified blocker and the specifically named tip-cover player move.
  if(isDef){
@@ -108,12 +117,12 @@ function scenario(){
    place(p,blocker,bx,355);task(blocker,"идёт на блок против атаки из зоны "+zone);
   }
   if(phase==="block"||phase==="cover"||phase==="backDefense"){
-   place(p,cover,bx+(from4?32:-32),420);task(cover,"остаётся сзади и ждёт скидку за блоком");
-  }
-  // Optional help is shown only in the two rotations where the user explicitly said "if possible".
-  if(phase==="block"&&((num===1&&direction===2)||(num===3&&direction===4))){
-   const helper=num===1?"Макс":"Кирилл";
-   place(p,helper,bx,355);task(helper,"может подключиться к блоку, если есть возможность");
+   const covers=Array.isArray(cover)?cover:[cover];
+   covers.forEach((player,i)=>{
+    const spread=covers.length>1?(i===0?-38:38):0;
+    place(p,player,bx+(from4?32:-32)+spread,465+(i*5));
+    task(player,"страхует скидку за блоком на 3-метровой линии или чуть дальше");
+   });
   }
   // The user specified the cross-coverage zones: 1+6 vs zone 4, 6+5 vs zone 2.
   // Move only those two back-row zone players; every other player stays put.
@@ -138,23 +147,23 @@ function render(){
  const lines=names.filter(n=>s.tasks[n]).map(n=>n+": "+s.tasks[n]+".");
  const extra=s.tasks["Атака"]||"";
  document.getElementById("description").textContent=(lines.length?lines.join(" "):"Никаких дополнительных перемещений: игроки остаются в исходных зонах.")+(["opponent","block","cover","backDefense"].includes(phase)?" Соперник атакует из зоны "+direction+".":"")+(extra?" "+extra:"");
- document.getElementById("attack-note").textContent="Режим: "+(situation==="receive"?"приём":"наша подача")+". После ввода мяча все выполненные замены сохраняются до конца розыгрыша. "+(attackMode==="pipe"?"Выбран вариант пайпа.":"Выбран вариант обычной атаки.")+" Выбор атаки не перемещает игроков сам по себе.";
+ document.getElementById("attack-note").textContent="Режим: "+(situation==="receive"?"приём":"наша подача")+". После ввода мяча все выполненные перестроения сохраняются до конца розыгрыша — до выигрыша или потери очка.";
  document.querySelectorAll("[data-rot]").forEach(b=>b.classList.toggle("active",+b.dataset.rot===rot));
  document.querySelectorAll("[data-phase]").forEach(b=>b.classList.toggle("active",b.dataset.phase===phase));
  document.querySelectorAll("[data-direction]").forEach(b=>b.classList.toggle("active",+b.dataset.direction===direction));
- document.querySelectorAll("[data-attack]").forEach(b=>b.classList.toggle("active",b.dataset.attack===attackMode));
+ 
  document.querySelectorAll("[data-situation]").forEach(b=>b.classList.toggle("active",b.dataset.situation===situation));
  const rows=Object.entries(s.initial).sort((a,b)=>+b[0]-+a[0]);
  document.getElementById("rotation-table").innerHTML="<table><thead><tr><th>Зона</th><th>Игрок</th><th>Линия</th></tr></thead><tbody>"+rows.map(([z,n])=>"<tr><td>"+z+"</td><td>"+n+"</td><td>"+([2,3,4].includes(+z)?"Передняя":"Задняя")+"</td></tr>").join("")+"</tbody></table>";
- const d=defense[rot+1],coverLine="Страховка скидки: за блоком в 4 — "+d.cover4+"; за блоком в 2 — "+d.cover2+".";
- document.getElementById("tactics").innerHTML="<b>Передняя линия по стартовой ротации:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+".<br><b>Блок 4:</b> "+d.block4+(d.optional4?" (Кирилл может подключиться, если возможно)":"")+". <b>Блок 2:</b> "+d.block2+(d.optional2?" (Макс может подключиться, если возможно)":"")+".<br><b>"+coverLine+"</b><br>При атаке соперника из зоны 4 кросс закрывают игроки исходных зон 1 и 6; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания.";
+ const d=defense[rot+1],show=(v)=>Array.isArray(v)?v.join(" и "):v,coverLine="Страховка скидки: за блоком в 4 — "+show(d.cover4)+"; за блоком в 2 — "+show(d.cover2)+". Все страхующие стоят на 3-метровой линии или чуть дальше.";
+ document.getElementById("tactics").innerHTML="<b>Передняя линия по стартовой ротации:</b> "+s.front.join(", ")+". <b>Задняя линия:</b> "+s.back.join(", ")+".<br><b>Блок 4:</b> "+d.block4+". <b>Блок 2:</b> "+d.block2+".<br><b>"+coverLine+"</b><br>При атаке соперника из зоны 4 кросс закрывают игроки исходных зон 1 и 6; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания."; из зоны 2 — игроки исходных зон 6 и 5. Остальные не перемещаются без прямого указания.";
 }
 function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById("auto").textContent="▶ Авто";}
 function setPhase(v){if(v!=="start"&&v!=="prepare")rallyStarted=true;phase=v;render();}
 document.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{stop();rot=+b.dataset.rot;phase="start";rallyStarted=false;render();});
 document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{stop();setPhase(b.dataset.phase);});
 document.querySelectorAll("[data-direction]").forEach(b=>b.onclick=()=>{direction=+b.dataset.direction;render();});
-document.querySelectorAll("[data-attack]").forEach(b=>b.onclick=()=>{attackMode=b.dataset.attack;render();});
+
 document.querySelectorAll("[data-situation]").forEach(b=>b.onclick=()=>{situation=b.dataset.situation;render();});
 document.getElementById("prev").onclick=()=>{stop();const i=phases.indexOf(phase);if(i>0)setPhase(phases[i-1]);else{rot=(rot+5)%6;phase="start";rallyStarted=false;render();}};
 document.getElementById("next").onclick=()=>{stop();const i=phases.indexOf(phase);if(i<phases.length-1)setPhase(phases[i+1]);else{rot=(rot+1)%6;phase="start";rallyStarted=false;render();}};
